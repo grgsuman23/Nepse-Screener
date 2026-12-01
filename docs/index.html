@@ -1091,6 +1091,24 @@ async function drawPF(force){
 /* ======================================================================
    Track record
    ====================================================================== */
+/* Call journal: every live call and its result so far */
+function journalHTML(J, mine){
+  if(!J||!(J.episodes||[]).length) return `<div class="panel mt"><h2>Call journal</h2><div class="empty">Calls are logged after each daily update; results appear from the next session.</div></div>`;
+  const call=S.jCall??'buys', stat=S.jStat??'';
+  const want={buys:['STRONG BUY','BUY'],sells:['REDUCE','EXIT'],'STRONG BUY':['STRONG BUY'],BUY:['BUY'],REDUCE:['REDUCE'],EXIT:['EXIT'],'':null}[call];
+  let eps=J.episodes.filter(e=>(!want||want.includes(e.call))&&(stat===''||(stat==='active')===e.active)&&(!S.trackMine||mine.has(e.symbol)));
+  const sm=J.summary||[], seg=(id,cur,opts)=>`<div class="seg" id="${id}">${opts.map(([v,l])=>`<button data-v="${v}" class="${cur===v?'on':''}">${l}</button>`).join('')}</div>`;
+  const status=e=>e.active?'<span class="call c1" style="font-size:12px">active</span>':`<span class="mut" style="font-size:13px">until ${esc(e.to)}${e.then?` → ${e.then.toLowerCase()}`:''}${isNum(e.exit_price)?` at ${fmt.n(e.exit_price)}`:''}</span>`;
+  return `<div class="panel mt"><div class="panel-head"><div><h2>Call journal</h2><p class="sub">Every call since logging began and how it has done so far, priced at the close of the day it was given (latest close ${esc(J.as_of||'')}). For buy calls, after costs deducts about ${fmt.p(D.tracking.round_trip_cost??.009,1)} of trading costs; for reduce and exit calls, a fall in price means the call was right.</p></div></div>
+    <div class="strip" style="margin:6px 0 12px">${sm.map(x=>`<div><div class="k">${callLbl(x.call)} <span class="faint" style="font-size:12.5px">${x.episodes} calls, ${x.active} active</span></div><div class="v">${fmt.p(x.success,0)}</div><div class="s">${['STRONG BUY','BUY'].includes(x.call)?'in profit after costs':'price lower now'} · average ${fmt.sp(x.avg)} · best ${fmt.sp(x.best)} · worst ${fmt.sp(x.worst)}</div></div>`).join('')}</div>
+    <div class="toolbar">${seg('jCall',call,[['buys','Buy calls'],['STRONG BUY','Strong buy'],['BUY','Buy'],['sells','Sell calls'],['REDUCE','Reduce'],['EXIT','Exit'],['','All']])}
+      ${seg('jStat',stat,[['','Active and ended'],['active','Active'],['ended','Ended']])}
+      <label style="display:flex;gap:6px;align-items:center;font-size:14px;margin-left:auto"><input type="checkbox" id="jMine" ${S.trackMine?'checked':''}> Only stocks I hold</label></div>
+    <div class="tbl" style="max-height:520px"><table><thead><tr><th>Call</th><th>Stock</th><th>Given on</th><th class="num">Days</th><th class="num">Price then</th><th class="num">Price now</th><th class="num">Change</th><th class="num">After costs</th><th class="num">Best since</th><th class="num">Worst since</th><th>Status</th></tr></thead><tbody>
+    ${eps.slice(0,400).map(e=>`<tr class="row" onclick="openStock('${e.symbol}')"><td>${callLbl(e.call)}</td><td class="sym">${e.symbol}</td><td>${esc(e.from)}</td><td class="num">${e.days}</td><td class="num">${fmt.n(e.entry)}</td><td class="num">${fmt.n(e.now)}</td><td class="num ${tone(e.ret)}">${fmt.sp(e.ret)}</td><td class="num ${['STRONG BUY','BUY'].includes(e.call)?tone(e.net):''}">${['STRONG BUY','BUY'].includes(e.call)?fmt.sp(e.net):'<span class="faint">—</span>'}</td><td class="num up">${fmt.sp(e.best)}</td><td class="num down">${fmt.sp(e.worst)}</td><td>${status(e)}</td></tr>`).join('')||'<tr><td colspan="11" class="empty">No calls match.</td></tr>'}
+    </tbody></table></div></div>`;
+}
+
 R.track = function(){
   const T=D.tracking, el=$('#pg-track');
   if(!T){ el.innerHTML='<div class="panel empty"><b>No tracking data yet</b></div>'; return; }
@@ -1102,6 +1120,7 @@ R.track = function(){
   <div class="toolbar"><div class="seg" id="tSrc"><button data-v="live" class="${S.trackSrc==='live'?'on':''}">Live calls</button><button data-v="simulated" class="${S.trackSrc==='simulated'?'on':''}">Simulated history</button></div>
     <div class="seg" id="tH">${hz.map(h=>`<button data-v="${h}" class="${h===H?'on':''}">After ${h} sessions</button>`).join('')}</div>
     <span class="mut" style="font-size:13.5px;margin-left:auto">${S.trackSrc==='live'?`Logging since ${esc(src.first_date||'today')}: ${src.days_logged||0} days, ${fmt.i(src.calls)} calls`:`Rebuilt from prices ${esc(src.first_date||'')} to ${esc(src.last_date||'')}, ${fmt.i(src.calls)} calls`}</span></div>
+  ${S.trackSrc==='live'?journalHTML(T.live.journal,mine):''}
   ${S.trackSrc==='live'&&!rows.some(r=>r['n_'+H]>0)?`<div class="notice mt">Live calls are scored once ${H} sessions have passed. Until then, the simulated history shows how the same rules would have done.</div>`:''}
   <div class="strip mt"><div><div class="k">Buy calls that made money</div><div class="v">${fmt.p(wavg(buy,'success_'+H),0)}</div><div class="s">average return after costs ${fmt.sp(wavg(buy,'avg_net_'+H))}</div></div>
     <div><div class="k">Buy calls: best and worst while held</div><div class="v"><span class="up">${fmt.sp(wavg(buy,'avg_maxgain_'+H))}</span> <span class="faint">/</span> <span class="down">${fmt.sp(wavg(buy,'avg_maxloss_'+H))}</span></div><div class="s">average highest and lowest point within ${H} sessions</div></div>
@@ -1125,6 +1144,10 @@ R.track = function(){
     <div class="tbl" style="max-height:480px"><table><thead><tr><th>Date</th><th>Stock</th><th>Call</th><th class="num">Score</th><th class="num">Price</th>${hz.map(h=>`<th class="num">${h}-day return</th><th class="num">Best / worst</th>`).join('')}</tr></thead><tbody>
     ${list.slice(0,300).map(r=>`<tr class="row" onclick="openStock('${r.symbol}')"><td>${r.date}</td><td class="sym">${r.symbol}</td><td>${callLbl(r.stance)}</td><td class="num">${fmt.n(r.score,0)}</td><td class="num">${fmt.n(r.close)}</td>${hz.map(h=>`<td class="num ${tone(r['ret_'+h])}">${isNum(r['ret_'+h])?fmt.sp(r['ret_'+h]):'<span class="faint">waiting</span>'}</td><td class="num" style="font-size:13px">${isNum(r['maxgain_'+h])?`<span class="up">${fmt.sp(r['maxgain_'+h])}</span> / <span class="down">${fmt.sp(r['maxloss_'+h])}</span>`:''}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="11"><div class="empty">No live calls logged yet.</div></td></tr>`}</tbody></table></div></div>`;
   $('#tSrc').onclick=e=>{ if(e.target.dataset.v){ S.trackSrc=e.target.dataset.v; R.track(); } };
+  const jc=$('#jCall'), js=$('#jStat'), jm=$('#jMine');
+  if(jc) jc.onclick=e=>{ if(e.target.dataset.v!==undefined){ S.jCall=e.target.dataset.v; R.track(); } };
+  if(js) js.onclick=e=>{ if(e.target.dataset.v!==undefined){ S.jStat=e.target.dataset.v; R.track(); } };
+  if(jm) jm.onchange=e=>{ S.trackMine=e.target.checked; R.track(); };
   $('#tH').onclick=e=>{ if(e.target.dataset.v){ S.trackH=+e.target.dataset.v; R.track(); } };
   $('#tMine').onchange=e=>{ S.trackMine=e.target.checked; R.track(); };
   const ex=rows.map(r=>r['avg_net_'+H]);

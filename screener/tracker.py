@@ -281,6 +281,68 @@ def simulated_calls(a: Analysis, days: int, step: int = 5) -> pd.DataFrame:
     return df
 
 
+def call_journal(a: Analysis, live: pd.DataFrame, cost: float = 0.009) -> dict:
+    """Every live call episode and how it has done so far.
+
+    An episode is a run of consecutive logged days on which a stock kept the
+    same call (e.g. STRONG BUY from 20 Nov to 25 Nov). For each episode:
+    the price on the first day of the call, the latest price, the return so
+    far (after round-trip costs for buy calls), the best and worst point since
+    the call, the price when the call ended and what it changed to.
+    HOLD is left out (it is not an instruction)."""
+    if live is None or live.empty:
+        return {"episodes": [], "summary": []}
+    C, H, L = a.w["close"], a.w.get("high", a.w["close"]), a.w.get("low", a.w["close"])
+    last_close = C.ffill().iloc[-1]
+    log_days = sorted(live["date"].unique())
+    day_ix = {d: i for i, d in enumerate(log_days)}
+    eps = []
+    for sym, g in live.sort_values("date").groupby("symbol"):
+        g = g.assign(k=g["date"].map(day_ix))
+        # a new episode starts whenever the call changes or a logged day is skipped
+        brk = (g["stance"] != g["stance"].shift()) | (g["k"] != g["k"].shift() + 1)
+        g = g.assign(ep=brk.cumsum())
+        groups = list(g.groupby("ep"))
+        for n, (_, e) in enumerate(groups):
+            stance = e["stance"].iloc[0]
+            if stance in ("HOLD", None) or pd.isna(stance):
+                continue
+            start, end = e["date"].iloc[0], e["date"].iloc[-1]
+            entry = float(e["close"].iloc[0])
+            active = end == log_days[-1]
+            nxt = groups[n + 1][1] if n + 1 < len(groups) else None
+            if sym not in C.columns or not entry:
+                continue
+            seg = slice(pd.Timestamp(start) + pd.Timedelta(days=1), None)
+            hi = H[sym].loc[seg].max() if len(H[sym].loc[seg].dropna()) else np.nan
+            lo = L[sym].loc[seg].min() if len(L[sym].loc[seg].dropna()) else np.nan
+            now = float(last_close.get(sym, np.nan))
+            buy = stance in ("STRONG BUY", "BUY")
+            ret = now / entry - 1
+            eps.append({
+                "symbol": sym, "sector": e["sector"].iloc[0], "call": stance, "from": start, "to": end,
+                "days": int(len(e)), "active": bool(active), "entry": entry, "now": now,
+                "ret": ret, "net": ret - cost if buy else ret,
+                "best": (hi / entry - 1) if hi == hi else None, "worst": (lo / entry - 1) if lo == lo else None,
+                "exit_price": float(nxt["close"].iloc[0]) if nxt is not None else None,
+                "then": nxt["stance"].iloc[0] if nxt is not None else None,
+                "score": float(e["score"].iloc[0]) if pd.notna(e["score"].iloc[0]) else None,
+                "model": str(e["model_version"].iloc[0]) if "model_version" in e else None,
+            })
+    eps.sort(key=lambda x: (x["from"], x["symbol"]), reverse=True)
+    summ = []
+    for call in ("STRONG BUY", "BUY", "REDUCE", "EXIT"):
+        sel = [x for x in eps if x["call"] == call and x["now"] == x["now"]]
+        if not sel:
+            continue
+        net = np.array([x["net"] for x in sel])
+        good = (net > 0) if call in ("STRONG BUY", "BUY") else (net < 0)
+        summ.append({"call": call, "episodes": len(sel), "active": sum(x["active"] for x in sel),
+                     "success": float(good.mean()), "avg": float(net.mean()),
+                     "best": float(net.max()), "worst": float(net.min())})
+    return {"episodes": eps[:600], "summary": summ, "as_of": str(C.index[-1].date())}
+
+
 def evaluate_all(a: Analysis, paths: Paths, cfg: dict) -> dict:
     global COST
     COST = float(cfg.get("tracking", {}).get("round_trip_cost", COST))
@@ -302,6 +364,10 @@ def evaluate_all(a: Analysis, paths: Paths, cfg: dict) -> dict:
         "by_regime": by_group(live_out, "regime", main_h) if len(live_out) else [],
         "monthly": rolling_hit(live_out, main_h) if len(live_out) else [],
     }
+    try:
+        res["live"]["journal"] = call_journal(a, live, COST)
+    except Exception as e:  # noqa: BLE001
+        log.warning("call journal failed: %s", e)
     recent = live_out[live_out["stance_code"] != 0].sort_values("date", ascending=False).head(300) if len(live_out) else live_out
     res["live"]["recent"] = recent[[c for c in ["date", "symbol", "sector", "stance", "score", "close"] +
                                     [f"ret_{h}" for h in hz] + [f"excess_{h}" for h in hz] + [f"maxgain_{h}" for h in hz] + [f"maxloss_{h}" for h in hz] if c in recent]].to_dict("records") if len(recent) else []
