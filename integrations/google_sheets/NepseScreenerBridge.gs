@@ -454,3 +454,77 @@ function installDailyTrigger() {
   ScriptApp.newTrigger('syncScreener').timeBased().everyDays(1).atHour(16).nearMinute(30).inTimezone('Asia/Kathmandu').create();
   Logger.log('Daily sync installed (about 4:30 PM Nepal time).');
 }
+
+
+// ============================================================================
+// Reliable schedule for the screener
+// GitHub's own timer often starts free scheduled jobs hours late (or skips
+// them). This Apps Script timer is reliable: every 15 minutes it asks GitHub
+// to run the intraday update while NEPSE is open, and the full daily update
+// once after the close.
+//
+// Setup (once):
+//   1. GitHub → Settings → Developer settings → Personal access tokens →
+//      Fine-grained tokens → Generate new token.
+//      Repository access: Only select repositories → Nepse-Screener.
+//      Permissions → Repository permissions → Actions: Read and write.
+//      Expiration: up to 1 year (renew it when GitHub emails you).
+//   2. Here: Project Settings (gear icon) → Script properties → Add property
+//      GITHUB_TOKEN = the token.
+//   3. Run installScreenerSchedule() once and allow access.
+//   4. Optional: run kickScreenerNow() to start a daily update immediately.
+// ============================================================================
+const SCHEDULE = {
+  REPO: 'grgsuman23/Nepse-Screener',
+  TZ: 'Asia/Kathmandu',
+  TRADING_DAYS: [0, 1, 2, 3, 4, 5],   // Sun–Fri (0 = Sunday). Holidays simply find no new data.
+  OPEN: '10:55',                       // intraday window, Nepal time
+  CLOSE: '15:05',
+  DAILY_FROM: '15:15',                 // first tick after this runs the full daily update
+  DAILY_UNTIL: '21:00',
+};
+
+function kickScreener() {
+  const now = new Date();
+  const day = Number(Utilities.formatDate(now, SCHEDULE.TZ, 'u')) % 7;   // 1=Mon … 7=Sun → 0=Sun
+  const hm = Utilities.formatDate(now, SCHEDULE.TZ, 'HH:mm');
+  const today = Utilities.formatDate(now, SCHEDULE.TZ, 'yyyy-MM-dd');
+  if (SCHEDULE.TRADING_DAYS.indexOf(day) < 0) return;
+  const props = PropertiesService.getScriptProperties();
+  if (hm >= SCHEDULE.OPEN && hm <= SCHEDULE.CLOSE) {
+    dispatch_('intraday.yml');
+  } else if (hm >= SCHEDULE.DAILY_FROM && hm <= SCHEDULE.DAILY_UNTIL && props.getProperty('DAILY_DONE') !== today) {
+    if (dispatch_('daily.yml')) props.setProperty('DAILY_DONE', today);
+  }
+}
+
+function kickScreenerNow() {
+  dispatch_('daily.yml');
+}
+
+function installScreenerSchedule() {
+  ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'kickScreener')
+    .forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('kickScreener').timeBased().everyMinutes(15).create();
+  if (!PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN')) {
+    throw new Error('Schedule installed, but GITHUB_TOKEN is not set yet: add it under Project Settings → Script properties.');
+  }
+  Logger.log('Screener schedule installed: every 15 minutes, intraday ' + SCHEDULE.OPEN + '–' + SCHEDULE.CLOSE +
+             ', daily from ' + SCHEDULE.DAILY_FROM + ' Nepal time.');
+}
+
+function dispatch_(workflow) {
+  const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+  if (!token) { Logger.log('GITHUB_TOKEN not set'); return false; }
+  const res = UrlFetchApp.fetch('https://api.github.com/repos/' + SCHEDULE.REPO + '/actions/workflows/' + workflow + '/dispatches', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+    payload: JSON.stringify({ ref: 'main' }),
+    muteHttpExceptions: true,
+  });
+  const ok = res.getResponseCode() === 204;
+  Logger.log(workflow + ': ' + (ok ? 'started' : 'failed ' + res.getResponseCode() + ' ' + res.getContentText().slice(0, 200)));
+  return ok;
+}

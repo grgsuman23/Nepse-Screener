@@ -104,6 +104,18 @@ The tab is rebuilt on every run, so don't type in it. For the market-wide **Scre
 
 ---
 
+## Reliable update schedule (recommended)
+GitHub often starts free scheduled jobs hours late, or skips them, so the screener can show yesterday's data. The bridge script can start the updates itself on a reliable Apps Script timer:
+
+1. **Create a token.** On GitHub, go to **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+   - Repository access: *Only select repositories → Nepse-Screener*.
+   - Permissions: *Repository permissions → Actions: Read and write*.
+   - Copy the token.
+2. **Store the token.** In the Apps Script project, go to **Project Settings → Script properties → Add script property**, and add `GITHUB_TOKEN` = the token.
+3. **Install the timer.** Choose **installScreenerSchedule** and click **Run** once.
+
+From then on, every 15 minutes it starts the intraday update while NEPSE is open (10:55–15:05 Nepal time). It starts the full daily update once after 15:15, Sunday to Friday. The GitHub schedules stay as a backup.
+
 ## Using screener data in your Netlify app
 
 ### Portfolio advice panel (one line)
