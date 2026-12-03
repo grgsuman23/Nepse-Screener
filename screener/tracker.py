@@ -281,7 +281,7 @@ def simulated_calls(a: Analysis, days: int, step: int = 5) -> pd.DataFrame:
     return df
 
 
-def call_journal(a: Analysis, live: pd.DataFrame, cost: float = 0.009) -> dict:
+def call_journal(a: Analysis, live: pd.DataFrame, cost: float = 0.009, cfg: dict | None = None) -> dict:
     """Every live call episode and how it has done so far.
 
     An episode is a run of consecutive logged days on which a stock kept the
@@ -292,8 +292,12 @@ def call_journal(a: Analysis, live: pd.DataFrame, cost: float = 0.009) -> dict:
     HOLD is left out (it is not an instruction)."""
     if live is None or live.empty:
         return {"episodes": [], "summary": []}
+    from screener.exits import follow, levels, plans
+    P = plans(cfg or {})
     C, H, L = a.w["close"], a.w.get("high", a.w["close"]), a.w.get("low", a.w["close"])
+    ATR, CODE = a.w["atr_14"], a.w["stance_code"]
     last_close = C.ffill().iloc[-1]
+    cal = C.index
     log_days = sorted(live["date"].unique())
     day_ix = {d: i for i, d in enumerate(log_days)}
     eps = []
@@ -319,7 +323,27 @@ def call_journal(a: Analysis, live: pd.DataFrame, cost: float = 0.009) -> dict:
             now = float(last_close.get(sym, np.nan))
             buy = stance in ("STRONG BUY", "BUY")
             ret = now / entry - 1
-            eps.append({
+            plan = {}
+            if buy:
+                rg = float(e["regime"].iloc[0]) if pd.notna(e["regime"].iloc[0]) else 0.0
+                kind = "strong" if stance == "STRONG BUY" else ("dip" if 0 < rg < 1 else "trend")
+                pl = P[kind]
+                ts = pd.Timestamp(start)
+                i0 = cal.searchsorted(ts)
+                if i0 < len(cal) and cal[i0] == ts:
+                    atr0 = float(ATR[sym].iloc[i0]) if pd.notna(ATR[sym].iloc[i0]) else np.nan
+                    stp, tgt = levels(entry, atr0, pl)
+                    fo = follow(C[sym].to_numpy(float), CODE[sym].to_numpy(float), i0, entry, stp, tgt, pl)
+                    left = int(pl["max_sessions"]) - (len(cal) - 1 - i0)
+                    review = (cal[i0 + int(pl["max_sessions"])] if i0 + int(pl["max_sessions"]) < len(cal)
+                              else pd.bdate_range(cal[-1], periods=max(left, 0) + 1)[-1])
+                    plan = {"plan": kind, "plan_label": pl["label"], "stop": stp, "target": tgt,
+                            "review_by": str(review.date()), "on_exit_call": pl.get("exit_on_call") is not None,
+                            "plan_state": fo["state"],
+                            "plan_exit_date": str(cal[fo["k"]].date()) if fo["k"] is not None else None,
+                            "plan_exit_price": fo["price"],
+                            "plan_ret": (fo["price"] / entry - 1 - cost) if fo["price"] else None}
+            eps.append({**plan, 
                 "symbol": sym, "sector": e["sector"].iloc[0], "call": stance, "from": start, "to": end,
                 "days": int(len(e)), "active": bool(active), "entry": entry, "now": now,
                 "ret": ret, "net": ret - cost if buy else ret,
@@ -337,9 +361,17 @@ def call_journal(a: Analysis, live: pd.DataFrame, cost: float = 0.009) -> dict:
             continue
         net = np.array([x["net"] for x in sel])
         good = (net > 0) if call in ("STRONG BUY", "BUY") else (net < 0)
-        summ.append({"call": call, "episodes": len(sel), "active": sum(x["active"] for x in sel),
-                     "success": float(good.mean()), "avg": float(net.mean()),
-                     "best": float(net.max()), "worst": float(net.min())})
+        rec = {"call": call, "episodes": len(sel), "active": sum(x["active"] for x in sel),
+               "success": float(good.mean()), "avg": float(net.mean()),
+               "best": float(net.max()), "worst": float(net.min())}
+        closed = [x for x in sel if x.get("plan_state") not in (None, "open")]
+        if closed:
+            pr = np.array([x["plan_ret"] for x in closed])
+            rec.update(plan_closed=len(closed), plan_success=float((pr > 0).mean()), plan_avg=float(pr.mean()),
+                       plan_open=sum(1 for x in sel if x.get("plan_state") == "open"))
+        elif call in ("STRONG BUY", "BUY"):
+            rec.update(plan_closed=0, plan_open=sum(1 for x in sel if x.get("plan_state") == "open"))
+        summ.append(rec)
     return {"episodes": eps[:600], "summary": summ, "as_of": str(C.index[-1].date())}
 
 
@@ -365,7 +397,7 @@ def evaluate_all(a: Analysis, paths: Paths, cfg: dict) -> dict:
         "monthly": rolling_hit(live_out, main_h) if len(live_out) else [],
     }
     try:
-        res["live"]["journal"] = call_journal(a, live, COST)
+        res["live"]["journal"] = call_journal(a, live, COST, cfg)
     except Exception as e:  # noqa: BLE001
         log.warning("call journal failed: %s", e)
     recent = live_out[live_out["stance_code"] != 0].sort_values("date", ascending=False).head(300) if len(live_out) else live_out

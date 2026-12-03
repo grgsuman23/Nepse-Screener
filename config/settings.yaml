@@ -180,6 +180,13 @@ optimize:
   objective: calmar                  # calmar | sharpe | cagr
   max_combinations: 60
 
+# Exit plan attached to every buy call (screener/exits.py has the evidence).
+# Stops and targets are multiples of the stock's 14-day ATR at the call.
+exit_plans:
+  strong: {stop_atr: 3.0, target_atr: 6.0, max_sessions: 60}     # STRONG BUY (value dip)
+  dip:    {stop_atr: 2.0, target_atr: 4.0, max_sessions: 30}     # BUY in a recovery (value dip)
+  trend:  {stop_atr: 3.0, max_sessions: 120, exit_on_call: -2}   # BUY, score-based: no target, sell on an EXIT call
+
 tracking:
   horizons: [5, 20, 60]              # trading days after a call to evaluate it
   round_trip_cost: 0.009             # commission x2 + SEBON + DP: a buy call 'made money' only above this

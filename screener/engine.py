@@ -194,6 +194,9 @@ def build(cfg: dict, paths: Paths, prices: dict[str, pd.DataFrame] | None = None
             w["stop_mult"] = res["stop"]
             w["accumulate"] = res["accumulate"]
 
+    from screener.exits import wide_plan
+    w.update(wide_plan(w, market["regime"], cfg))
+
     if start:
         s = pd.Timestamp(start) - pd.Timedelta(days=5)
         w = {k: v[v.index >= s] for k, v in w.items()}

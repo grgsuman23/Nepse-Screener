@@ -24,7 +24,7 @@ SCREENER_FIELDS = [
     "pe_vs_sector", "pbv_vs_sector", "sector_pe_median", "sector_pbv_median", "mcap", "npl", "car", "bonus_pct",
     "score", "score_trend", "score_momentum", "score_volume", "score_timing", "score_sector", "score_value",
     "score_quality", "score_liquidity", "stance_code", "bars", "score_adj", "leader", "eff_regime", "sector_regime",
-    "pos_size", "stop_mult", "accumulate", "regime",
+    "pos_size", "stop_mult", "accumulate", "regime", "plan_stop", "plan_target", "plan_days", "plan_type",
 ]
 HISTORY_FIELDS = {"o": "open", "h": "high", "l": "low", "c": "close", "v": "volume", "e20": "ema_20",
                   "e50": "ema_50", "s200": "sma_200", "rsi": "rsi_14", "macd": "macd", "sig": "macd_signal",
@@ -60,6 +60,13 @@ def export_all(a: Analysis, paths: Paths, cfg: dict, presets: list[dict], hits: 
         code = r.get("stance_code")
         rec["stance"] = call_label(code, r.get("accumulate")) if code == code and code is not None else "N/A"
         rec["reasons"] = explain(r.to_dict(), cfg)
+        if r.get("plan_type") == r.get("plan_type") and r.get("plan_type"):
+            from screener.exits import PLAN_TYPES, plans
+            pl = plans(cfg)[PLAN_TYPES[int(r["plan_type"])]]
+            rec["exit_plan"] = {"type": PLAN_TYPES[int(r["plan_type"])], "label": pl["label"],
+                                "stop": safe(r.get("plan_stop"), 2), "target": safe(r.get("plan_target"), 2),
+                                "sessions": int(pl["max_sessions"]),
+                                "on_exit_call": pl.get("exit_on_call") is not None}
         lt = r.get("last_traded")
         rec["last_traded"] = lt.strftime("%Y-%m-%d") if isinstance(lt, pd.Timestamp) else None
         rec["stale"] = bool(isinstance(lt, pd.Timestamp) and (last - lt).days > 7)

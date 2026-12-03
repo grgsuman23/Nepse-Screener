@@ -727,6 +727,7 @@ async function drawDrawer(){
       ${[['e20','20 EMA'],['e50','50 EMA'],['s200','200 SMA'],['bb','Bollinger'],['st','Supertrend']].map(([k,l])=>`<button class="chip ${S.ind[k]?'':'off'}" data-i="${k}">${l}</button>`).join('')}
       <span class="faint">|</span>${[['vol','Volume'],['rsi','RSI'],['macd','MACD']].map(([k,l])=>`<button class="chip ${S.panes[k]?'':'off'}" data-p="${k}">${l}</button>`).join('')}</div>
       <div id="sc"><div class="empty">Loading chart</div></div>
+      ${exitPlanHTML(r)}
       <div class="grid cols-2 mt"><div class="panel"><h2>Key levels</h2><div class="kv" style="grid-template-columns:1fr 1fr">
         ${kv('Supertrend',r.st_dir>0?`<span class="up">support ${fmt.n(r.st_line)}</span>`:`<span class="down">resistance ${fmt.n(r.st_line)}</span>`)}${kv('50-day EMA',fmt.n(r.ema_50))}${kv('200-day SMA',fmt.n(r.sma_200))}${kv('ATR (14)',fmt.n(r.atr_14))}
         ${kv('Score after regime',fmt.n(r.score_adj,0))}${kv('Sector trend',regime(r.sector_regime))}${kv('Regime used',regime(r.eff_regime))}${kv('Market leader',r.leader?'<span class="up">Yes</span>':'No')}
@@ -1091,6 +1092,22 @@ async function drawPF(force){
 /* ======================================================================
    Track record
    ====================================================================== */
+/* Exit plan for a buy call (levels from today's close; see screener/exits.py for the evidence) */
+function exitPlanHTML(r){
+  const x=r.exit_plan; if(!x) return '';
+  const pct=v=>isNum(v)&&isNum(r.close)?fmt.sp(v/r.close-1):'';
+  const months=x.sessions>=100?'about 6 months':x.sessions>=55?'about 3 months':'about 6 weeks';
+  const evid={strong:'Tested on 2023–26 strong buys: 70% made money, average +6.4%, worst −17%.',
+              dip:'Tested on 2023–26 recovery buys: 49% made money, average +1.6%. A short trade.',
+              trend:'Tested on 2023–26 trend buys: 39% made money but winners averaged +20%, so let them run.'}[x.type]||'';
+  return `<div class="panel mt" style="border-left:4px solid var(--blue)"><h2>Exit plan if you buy at ${fmt.n(r.close)}</h2>
+    <div class="kv" style="grid-template-columns:repeat(3,1fr)">
+      <div><span>Stop-loss: sell if it closes below</span><b class="down">${fmt.n(x.stop)} <span style="font-weight:400">(${pct(x.stop)})</span></b></div>
+      <div><span>${x.target?'Target: take profit at':'Target'}</span><b class="up">${x.target?`${fmt.n(x.target)} <span style="font-weight:400">(${pct(x.target)})</span>`:'none: let it run'}</b></div>
+      <div><span>Time limit</span><b>${x.sessions} sessions (${months})</b></div></div>
+    <p class="mut" style="font-size:13.5px;margin:8px 0 0">${x.on_exit_call?'Also sell if the call turns <b>Exit</b>. ':''}Don't sell just because the call drops to Hold or Reduce: in testing, that cut winners short. ${evid} The journal on the Track record page follows each call against its plan.</p></div>`;
+}
+
 /* Call journal: every live call and its result so far */
 function journalHTML(J, mine){
   if(!J||!(J.episodes||[]).length) return `<div class="panel mt"><h2>Call journal</h2><div class="empty">Calls are logged after each daily update; results appear from the next session.</div></div>`;
@@ -1098,14 +1115,18 @@ function journalHTML(J, mine){
   const want={buys:['STRONG BUY','BUY'],sells:['REDUCE','EXIT'],'STRONG BUY':['STRONG BUY'],BUY:['BUY'],REDUCE:['REDUCE'],EXIT:['EXIT'],'':null}[call];
   let eps=J.episodes.filter(e=>(!want||want.includes(e.call))&&(stat===''||(stat==='active')===e.active)&&(!S.trackMine||mine.has(e.symbol)));
   const sm=J.summary||[], seg=(id,cur,opts)=>`<div class="seg" id="${id}">${opts.map(([v,l])=>`<button data-v="${v}" class="${cur===v?'on':''}">${l}</button>`).join('')}</div>`;
+  const planCell=e=>{ if(!e.plan) return '<span class="faint">—</span>';
+    const lv=`<span style="font-size:13px">stop ${fmt.n(e.stop)}${e.target?` · target ${fmt.n(e.target)}`:' · no target'} · by ${esc(e.review_by)}${e.on_exit_call?' · or on Exit':''}</span>`;
+    const st={open:'<span class="call c0" style="font-size:12px">hold</span>',target:'<span class="call c2" style="font-size:12px">target hit</span>',stop:'<span class="call c-2" style="font-size:12px">stopped out</span>',time:'<span class="call c0" style="font-size:12px">time up</span>',signal:'<span class="call c-1" style="font-size:12px">exit call</span>'}[e.plan_state]||'';
+    return `${st} ${e.plan_state!=='open'?`<span style="font-size:13px">${esc(e.plan_exit_date||'')} at ${fmt.n(e.plan_exit_price)} <b class="${tone(e.plan_ret)}">${fmt.sp(e.plan_ret)}</b></span><br>`:''}${lv}`; };
   const status=e=>e.active?'<span class="call c1" style="font-size:12px">active</span>':`<span class="mut" style="font-size:13px">until ${esc(e.to)}${e.then?` → ${e.then.toLowerCase()}`:''}${isNum(e.exit_price)?` at ${fmt.n(e.exit_price)}`:''}</span>`;
-  return `<div class="panel mt"><div class="panel-head"><div><h2>Call journal</h2><p class="sub">Every call since logging began and how it has done so far, priced at the close of the day it was given (latest close ${esc(J.as_of||'')}). For buy calls, after costs deducts about ${fmt.p(D.tracking.round_trip_cost??.009,1)} of trading costs; for reduce and exit calls, a fall in price means the call was right.</p></div></div>
-    <div class="strip" style="margin:6px 0 12px">${sm.map(x=>`<div><div class="k">${callLbl(x.call)} <span class="faint" style="font-size:12.5px">${x.episodes} calls, ${x.active} active</span></div><div class="v">${fmt.p(x.success,0)}</div><div class="s">${['STRONG BUY','BUY'].includes(x.call)?'in profit after costs':'price lower now'} · average ${fmt.sp(x.avg)} · best ${fmt.sp(x.best)} · worst ${fmt.sp(x.worst)}</div></div>`).join('')}</div>
+  return `<div class="panel mt"><div class="panel-head"><div><h2>Call journal</h2><p class="sub">Every call since logging began and how it has done so far, priced at the close of the day it was given (latest close ${esc(J.as_of||'')}). Each buy call carries an exit plan (stop-loss, target and time limit, set from the stock's volatility on the day of the call); the Exit plan column shows whether the stop, the target or the time limit has been reached. For buy calls, after costs deducts about ${fmt.p(D.tracking.round_trip_cost??.009,1)} of trading costs; for reduce and exit calls, a fall in price means the call was right.</p></div></div>
+    <div class="strip" style="margin:6px 0 12px">${sm.map(x=>`<div><div class="k">${callLbl(x.call)} <span class="faint" style="font-size:12.5px">${x.episodes} calls, ${x.active} active</span></div><div class="v">${fmt.p(x.success,0)}</div><div class="s">${['STRONG BUY','BUY'].includes(x.call)?'in profit after costs':'price lower now'} · average ${fmt.sp(x.avg)} · best ${fmt.sp(x.best)} · worst ${fmt.sp(x.worst)}${isNum(x.plan_closed)?`<br>Exit plan: ${x.plan_closed} closed${x.plan_closed?` (${fmt.p(x.plan_success,0)} made money, average ${fmt.sp(x.plan_avg)})`:''}, ${x.plan_open} still open`:''}</div></div>`).join('')}</div>
     <div class="toolbar">${seg('jCall',call,[['buys','Buy calls'],['STRONG BUY','Strong buy'],['BUY','Buy'],['sells','Sell calls'],['REDUCE','Reduce'],['EXIT','Exit'],['','All']])}
       ${seg('jStat',stat,[['','Active and ended'],['active','Active'],['ended','Ended']])}
       <label style="display:flex;gap:6px;align-items:center;font-size:14px;margin-left:auto"><input type="checkbox" id="jMine" ${S.trackMine?'checked':''}> Only stocks I hold</label></div>
-    <div class="tbl" style="max-height:520px"><table><thead><tr><th>Call</th><th>Stock</th><th>Given on</th><th class="num">Days</th><th class="num">Price then</th><th class="num">Price now</th><th class="num">Change</th><th class="num">After costs</th><th class="num">Best since</th><th class="num">Worst since</th><th>Status</th></tr></thead><tbody>
-    ${eps.slice(0,400).map(e=>`<tr class="row" onclick="openStock('${e.symbol}')"><td>${callLbl(e.call)}</td><td class="sym">${e.symbol}</td><td>${esc(e.from)}</td><td class="num">${e.days}</td><td class="num">${fmt.n(e.entry)}</td><td class="num">${fmt.n(e.now)}</td><td class="num ${tone(e.ret)}">${fmt.sp(e.ret)}</td><td class="num ${['STRONG BUY','BUY'].includes(e.call)?tone(e.net):''}">${['STRONG BUY','BUY'].includes(e.call)?fmt.sp(e.net):'<span class="faint">—</span>'}</td><td class="num up">${fmt.sp(e.best)}</td><td class="num down">${fmt.sp(e.worst)}</td><td>${status(e)}</td></tr>`).join('')||'<tr><td colspan="11" class="empty">No calls match.</td></tr>'}
+    <div class="tbl" style="max-height:520px"><table><thead><tr><th>Call</th><th>Stock</th><th>Given on</th><th class="num">Days</th><th class="num">Price then</th><th class="num">Price now</th><th class="num">Change</th><th class="num">After costs</th><th class="num">Best since</th><th class="num">Worst since</th><th>Exit plan</th><th>Status</th></tr></thead><tbody>
+    ${eps.slice(0,400).map(e=>`<tr class="row" onclick="openStock('${e.symbol}')"><td>${callLbl(e.call)}</td><td class="sym">${e.symbol}</td><td>${esc(e.from)}</td><td class="num">${e.days}</td><td class="num">${fmt.n(e.entry)}</td><td class="num">${fmt.n(e.now)}</td><td class="num ${tone(e.ret)}">${fmt.sp(e.ret)}</td><td class="num ${['STRONG BUY','BUY'].includes(e.call)?tone(e.net):''}">${['STRONG BUY','BUY'].includes(e.call)?fmt.sp(e.net):'<span class="faint">—</span>'}</td><td class="num up">${fmt.sp(e.best)}</td><td class="num down">${fmt.sp(e.worst)}</td><td>${planCell(e)}</td><td>${status(e)}</td></tr>`).join('')||'<tr><td colspan="12" class="empty">No calls match.</td></tr>'}
     </tbody></table></div></div>`;
 }
 
