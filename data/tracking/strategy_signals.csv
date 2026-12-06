@@ -6014,6 +6014,7 @@ date,strategy,symbol,signal,close,source
 2026-12-04,pullback_uptrend,SMH,EXIT,594.0,live
 2026-12-04,pullback_uptrend,SWBBL,EXIT,682.0,live
 2026-12-04,quality_value,BNT,PICK,11931.0,live
+2026-12-04,quality_value,HPPL,PICK,418.2,live
 2026-12-04,quality_value,JBBL,PICK,358.9,live
 2026-12-04,quality_value,KSBBL,PICK,476.0,live
 2026-12-04,quality_value,LBBL,PICK,535.0,live
