@@ -67,6 +67,26 @@ def export_all(a: Analysis, paths: Paths, cfg: dict, presets: list[dict], hits: 
                                 "stop": safe(r.get("plan_stop"), 2), "target": safe(r.get("plan_target"), 2),
                                 "sessions": int(pl["max_sessions"]),
                                 "on_exit_call": pl.get("exit_on_call") is not None}
+            # the plan as set on the first day of this buy (for those who bought then)
+            cs = a.w["stance_code"][sym].to_numpy(float)
+            i = len(cs) - 1
+            while i > 0 and cs[i - 1] >= 1:
+                i -= 1
+            if i < len(cs) - 1:
+                from screener.exits import follow, levels
+                t0 = a.w["plan_type"][sym].iloc[i]
+                k0 = PLAN_TYPES.get(int(t0), "trend") if t0 == t0 else "trend"
+                p0 = plans(cfg)[k0]
+                e0, at0 = float(a.w["close"][sym].iloc[i]), float(a.w["atr_14"][sym].iloc[i])
+                s0, g0 = levels(e0, at0, p0)
+                fo = follow(a.w["close"][sym].to_numpy(float), cs, i, e0, s0, g0, p0)
+                n_in = len(cs) - 1 - i
+                rec["exit_plan"]["first"] = {
+                    "since": str(a.dates[i].date()), "type": k0, "label": p0["label"], "sessions_in": int(n_in),
+                    "entry": safe(e0, 2), "stop": safe(s0, 2), "target": safe(g0, 2),
+                    "sessions_left": int(max(p0["max_sessions"] - n_in, 0)), "state": fo["state"],
+                    "exit_date": str(a.dates[fo["k"]].date()) if fo["k"] is not None else None,
+                    "exit_price": safe(fo["price"], 2) if fo["price"] else None}
         lt = r.get("last_traded")
         rec["last_traded"] = lt.strftime("%Y-%m-%d") if isinstance(lt, pd.Timestamp) else None
         rec["stale"] = bool(isinstance(lt, pd.Timestamp) and (last - lt).days > 7)

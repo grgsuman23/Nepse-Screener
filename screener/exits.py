@@ -84,6 +84,8 @@ def wide_plan(w: dict, regime: pd.Series, cfg: dict) -> dict[str, pd.DataFrame]:
     reg = regime.reindex(close.index)
     out = {k: pd.DataFrame(np.nan, index=close.index, columns=close.columns) for k in ("plan_stop", "plan_target", "plan_days")}
     kind = pd.DataFrame(np.nan, index=close.index, columns=close.columns)
+    # today's call decides the plan for someone buying today; the plan of an
+    # earlier buy is kept from its first day (export / call journal)
     strong = code >= 2
     dip = (code == 1) & ((acc > 0) if acc is not None else False)
     trend = (code == 1) & ~dip

@@ -285,7 +285,10 @@ def call_journal(a: Analysis, live: pd.DataFrame, cost: float = 0.009, cfg: dict
     """Every live call episode and how it has done so far.
 
     An episode is a run of consecutive logged days on which a stock kept the
-    same call (e.g. STRONG BUY from 20 Nov to 25 Nov). For each episode:
+    same call (e.g. STRONG BUY from 20 Nov to 25 Nov). A buy is one episode
+    while the stock stays a buy: a STRONG BUY relabelled BUY when the market
+    regime flips (or back) keeps its first day, its entry price and its exit
+    plan, as in the exit-plan study. For each episode:
     the price on the first day of the call, the latest price, the return so
     far (after round-trip costs for buy calls), the best and worst point since
     the call, the price when the call ended and what it changed to.
@@ -304,7 +307,8 @@ def call_journal(a: Analysis, live: pd.DataFrame, cost: float = 0.009, cfg: dict
     for sym, g in live.sort_values("date").groupby("symbol"):
         g = g.assign(k=g["date"].map(day_ix))
         # a new episode starts whenever the call changes or a logged day is skipped
-        brk = (g["stance"] != g["stance"].shift()) | (g["k"] != g["k"].shift() + 1)
+        side = g["stance"].replace({"STRONG BUY": "BUY*", "BUY": "BUY*"})
+        brk = (side != side.shift()) | (g["k"] != g["k"].shift() + 1)
         g = g.assign(ep=brk.cumsum())
         groups = list(g.groupby("ep"))
         for n, (_, e) in enumerate(groups):
@@ -327,9 +331,13 @@ def call_journal(a: Analysis, live: pd.DataFrame, cost: float = 0.009, cfg: dict
             if buy:
                 rg = float(e["regime"].iloc[0]) if pd.notna(e["regime"].iloc[0]) else 0.0
                 kind = "strong" if stance == "STRONG BUY" else ("dip" if 0 < rg < 1 else "trend")
-                pl = P[kind]
                 ts = pd.Timestamp(start)
                 i0 = cal.searchsorted(ts)
+                if "plan_type" in a.w and i0 < len(cal) and cal[i0] == ts:
+                    pt = a.w["plan_type"][sym].iloc[i0]
+                    if pt == pt and int(pt) in (1, 2, 3):
+                        kind = {1: "strong", 2: "dip", 3: "trend"}[int(pt)]
+                pl = P[kind]
                 if i0 < len(cal) and cal[i0] == ts:
                     atr0 = float(ATR[sym].iloc[i0]) if pd.notna(ATR[sym].iloc[i0]) else np.nan
                     stp, tgt = levels(entry, atr0, pl)
@@ -345,6 +353,7 @@ def call_journal(a: Analysis, live: pd.DataFrame, cost: float = 0.009, cfg: dict
                             "plan_ret": (fo["price"] / entry - 1 - cost) if fo["price"] else None}
             eps.append({**plan, 
                 "symbol": sym, "sector": e["sector"].iloc[0], "call": stance, "from": start, "to": end,
+                "latest_call": e["stance"].iloc[-1] if e["stance"].iloc[-1] != stance else None,
                 "days": int(len(e)), "active": bool(active), "entry": entry, "now": now,
                 "ret": ret, "net": ret - cost if buy else ret,
                 "best": (hi / entry - 1) if hi == hi else None, "worst": (lo / entry - 1) if lo == lo else None,
