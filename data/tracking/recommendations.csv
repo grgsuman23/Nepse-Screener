@@ -5318,7 +5318,7 @@ date,symbol,sector,stance_code,stance,score,close,regime,source,model_version
 2026-12-11,CBBL,Microfinance,-1,REDUCE,49.8,880.0,-1.0,live,2.0
 2026-12-11,CFCL,Finance,0,HOLD,44.4,572.1,-1.0,live,2.0
 2026-12-11,CGH,Hotels And Tourism,-1,REDUCE,58.5,700.0,-1.0,live,2.0
-2026-12-11,CHCL,Hydro Power,-2,EXIT,29.9,329.8,-1.0,live,2.0
+2026-12-11,CHCL,Hydro Power,-2,EXIT,29.8,329.8,-1.0,live,2.0
 2026-12-11,CHDC,Investment,-1,REDUCE,54.4,2194.0,-1.0,live,2.0
 2026-12-11,CHL,Hydro Power,-1,REDUCE,50.8,247.0,-1.0,live,2.0
 2026-12-11,CIT,Investment,0,HOLD,49.1,1704.9,-1.0,live,2.0
@@ -5337,7 +5337,7 @@ date,symbol,sector,stance_code,stance,score,close,regime,source,model_version
 2026-12-11,DORDI,Hydro Power,0,HOLD,56.7,270.5,-1.0,live,2.0
 2026-12-11,EBL,Commercial Banks,0,HOLD,68.3,716.8,-1.0,live,2.0
 2026-12-11,ECL,Manufacturing And Processing,-1,REDUCE,37.4,968.6,-1.0,live,2.0
-2026-12-11,EDBL,Development Banks,-2,EXIT,27.7,556.0,-1.0,live,2.0
+2026-12-11,EDBL,Development Banks,-2,EXIT,25.1,556.0,-1.0,live,2.0
 2026-12-11,EHPL,Hydro Power,-1,REDUCE,51.0,315.0,-1.0,live,2.0
 2026-12-11,ENL,Investment,-1,REDUCE,54.4,485.3,-1.0,live,2.0
 2026-12-11,FMDBL,Microfinance,-2,EXIT,23.0,644.9,-1.0,live,2.0
@@ -5420,7 +5420,7 @@ date,symbol,sector,stance_code,stance,score,close,regime,source,model_version
 2026-12-11,MLBBL,Microfinance,-2,EXIT,38.2,901.4,-1.0,live,2.0
 2026-12-11,MLBL,Development Banks,-1,REDUCE,54.1,364.7,-1.0,live,2.0
 2026-12-11,MLBS,Microfinance,-2,EXIT,20.2,877.3,-1.0,live,2.0
-2026-12-11,MLBSL,Microfinance,-1,REDUCE,66.3,1000.0,-1.0,live,2.0
+2026-12-11,MLBSL,Microfinance,-1,REDUCE,66.2,1000.0,-1.0,live,2.0
 2026-12-11,MMKJL,Hydro Power,-2,EXIT,26.5,395.0,-1.0,live,2.0
 2026-12-11,MNBBL,Development Banks,-1,REDUCE,58.7,329.8,-1.0,live,2.0
 2026-12-11,MPFL,Finance,-2,EXIT,21.1,555.0,-1.0,live,2.0
@@ -5551,7 +5551,7 @@ date,symbol,sector,stance_code,stance,score,close,regime,source,model_version
 2026-12-11,TVCL,Hydro Power,-2,EXIT,19.3,255.0,-1.0,live,2.0
 2026-12-11,UAIL,Non Life Insurance,-2,EXIT,26.6,359.0,-1.0,live,2.0
 2026-12-11,UHEWA,Hydro Power,0,HOLD,72.6,594.0,-1.0,live,2.0
-2026-12-11,ULBSL,Microfinance,-2,EXIT,17.2,2694.7,-1.0,live,2.0
+2026-12-11,ULBSL,Microfinance,-2,EXIT,17.3,2694.7,-1.0,live,2.0
 2026-12-11,ULHC,Hydro Power,-1,REDUCE,35.1,314.0,-1.0,live,2.0
 2026-12-11,UMHL,Hydro Power,-2,EXIT,22.2,504.9,-1.0,live,2.0
 2026-12-11,UMRH,Hydro Power,-1,REDUCE,48.7,476.0,-1.0,live,2.0
