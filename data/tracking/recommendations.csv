@@ -5566,3 +5566,282 @@ date,symbol,sector,stance_code,stance,score,close,regime,source,model_version
 2026-12-11,VLBS,Microfinance,-2,EXIT,23.0,585.4,-1.0,live,2.0
 2026-12-11,VLUCL,Hydro Power,-2,EXIT,28.7,300.0,-1.0,live,2.0
 2026-12-11,YMHL,Hydro Power,-1,REDUCE,32.1,414.0,-1.0,live,2.0
+2026-12-15,ACLBSL,Microfinance,-2,EXIT,16.9,729.0,-1.0,live,2.0
+2026-12-15,ADBL,Commercial Banks,0,HOLD,47.0,358.0,-1.0,live,2.0
+2026-12-15,AHL,Hydro Power,0,HOLD,73.1,399.9,-1.0,live,2.0
+2026-12-15,AHPC,Hydro Power,-2,EXIT,32.2,246.0,-1.0,live,2.0
+2026-12-15,AKJCL,Hydro Power,-2,EXIT,30.0,310.0,-1.0,live,2.0
+2026-12-15,AKPL,Hydro Power,-2,EXIT,30.8,241.5,-1.0,live,2.0
+2026-12-15,ALBSL,Microfinance,-2,EXIT,20.9,1000.2,-1.0,live,2.0
+2026-12-15,ALICL,Life Insurance,0,HOLD,56.5,414.3,-1.0,live,2.0
+2026-12-15,ANLB,Microfinance,-2,EXIT,36.5,4440.0,-1.0,live,2.0
+2026-12-15,APHL,Hydro Power,-1,REDUCE,31.2,515.0,-1.0,live,2.0
+2026-12-15,API,Hydro Power,-1,REDUCE,53.1,311.0,-1.0,live,2.0
+2026-12-15,AVYAN,Microfinance,0,HOLD,44.3,925.0,-1.0,live,2.0
+2026-12-15,BANDIPUR,Hotels And Tourism,-2,EXIT,12.8,456.1,-1.0,live,2.0
+2026-12-15,BARUN,Hydro Power,-1,REDUCE,30.8,313.5,-1.0,live,2.0
+2026-12-15,BBC,Tradings,-1,REDUCE,52.7,3641.0,-1.0,live,2.0
+2026-12-15,BEDC,Hydro Power,0,HOLD,46.1,285.0,-1.0,live,2.0
+2026-12-15,BFC,Finance,0,HOLD,52.5,475.0,-1.0,live,2.0
+2026-12-15,BGWT,Hydro Power,0,HOLD,45.4,453.0,-1.0,live,2.0
+2026-12-15,BHCL,Hydro Power,0,HOLD,44.2,558.5,-1.0,live,2.0
+2026-12-15,BHDC,Hydro Power,-1,REDUCE,34.1,422.0,-1.0,live,2.0
+2026-12-15,BHL,Hydro Power,2,STRONG BUY,69.7,213.0,-1.0,live,2.0
+2026-12-15,BHPL,Hydro Power,-2,EXIT,39.9,416.0,-1.0,live,2.0
+2026-12-15,BJHL,Hydro Power,-2,EXIT,14.7,474.3,-1.0,live,2.0
+2026-12-15,BNHC,Hydro Power,-2,EXIT,27.2,251.0,-1.0,live,2.0
+2026-12-15,BNL,Manufacturing And Processing,0,HOLD,71.9,14650.0,-1.0,live,2.0
+2026-12-15,BNT,Manufacturing And Processing,2,STRONG BUY,89.9,12450.0,-1.0,live,2.0
+2026-12-15,BPCL,Hydro Power,-1,REDUCE,39.2,660.0,-1.0,live,2.0
+2026-12-15,BUNGAL,Hydro Power,-1,REDUCE,52.5,460.2,-1.0,live,2.0
+2026-12-15,CBBL,Microfinance,-1,REDUCE,46.9,877.0,-1.0,live,2.0
+2026-12-15,CFCL,Finance,0,HOLD,41.1,557.0,-1.0,live,2.0
+2026-12-15,CGH,Hotels And Tourism,-1,REDUCE,57.2,689.0,-1.0,live,2.0
+2026-12-15,CHCL,Hydro Power,-2,EXIT,34.5,336.9,-1.0,live,2.0
+2026-12-15,CHDC,Investment,-1,REDUCE,53.7,2175.0,-1.0,live,2.0
+2026-12-15,CHL,Hydro Power,-1,REDUCE,50.9,245.3,-1.0,live,2.0
+2026-12-15,CIT,Investment,0,HOLD,48.7,1700.0,-1.0,live,2.0
+2026-12-15,CITY,Hotels And Tourism,-2,EXIT,23.4,306.0,-1.0,live,2.0
+2026-12-15,CKHL,Hydro Power,-1,REDUCE,62.8,433.0,-1.0,live,2.0
+2026-12-15,CLI,Life Insurance,-1,REDUCE,49.1,418.0,-1.0,live,2.0
+2026-12-15,CORBL,Development Banks,-2,EXIT,28.7,605.0,-1.0,live,2.0
+2026-12-15,CREST,Life Insurance,-2,EXIT,10.8,870.0,-1.0,live,2.0
+2026-12-15,CYCL,Microfinance,-2,EXIT,20.0,1033.0,-1.0,live,2.0
+2026-12-15,CZBIL,Commercial Banks,0,HOLD,59.9,221.9,-1.0,live,2.0
+2026-12-15,DDBL,Microfinance,2,STRONG BUY,72.4,856.0,-1.0,live,2.0
+2026-12-15,DHEL,Hydro Power,-2,EXIT,16.2,458.1,-1.0,live,2.0
+2026-12-15,DHPL,Hydro Power,-1,REDUCE,55.8,262.5,-1.0,live,2.0
+2026-12-15,DLBS,Microfinance,-1,REDUCE,32.4,960.0,-1.0,live,2.0
+2026-12-15,DOLTI,Hydro Power,0,HOLD,53.5,325.0,-1.0,live,2.0
+2026-12-15,DORDI,Hydro Power,0,HOLD,47.6,267.2,-1.0,live,2.0
+2026-12-15,EBL,Commercial Banks,0,HOLD,64.1,711.0,-1.0,live,2.0
+2026-12-15,ECL,Manufacturing And Processing,-1,REDUCE,37.3,911.0,-1.0,live,2.0
+2026-12-15,EDBL,Development Banks,-2,EXIT,23.5,543.2,-1.0,live,2.0
+2026-12-15,EHPL,Hydro Power,-1,REDUCE,51.1,314.0,-1.0,live,2.0
+2026-12-15,ENL,Investment,-1,REDUCE,54.6,490.1,-1.0,live,2.0
+2026-12-15,FMDBL,Microfinance,-2,EXIT,23.1,640.0,-1.0,live,2.0
+2026-12-15,FOWAD,Microfinance,-2,EXIT,27.9,753.0,-1.0,live,2.0
+2026-12-15,GBBL,Development Banks,0,HOLD,64.8,409.0,-1.0,live,2.0
+2026-12-15,GBIME,Commercial Banks,1,BUY,81.4,282.0,-1.0,live,2.0
+2026-12-15,GBLBS,Microfinance,-2,EXIT,34.4,606.0,-1.0,live,2.0
+2026-12-15,GCIL,Manufacturing And Processing,-2,EXIT,23.0,333.1,-1.0,live,2.0
+2026-12-15,GFCL,Finance,-1,REDUCE,61.7,540.2,-1.0,live,2.0
+2026-12-15,GHL,Hydro Power,-1,REDUCE,35.4,309.0,-1.0,live,2.0
+2026-12-15,GILB,Microfinance,-1,REDUCE,62.3,980.0,-1.0,live,2.0
+2026-12-15,GLBSL,Microfinance,-1,REDUCE,46.1,1345.0,-1.0,live,2.0
+2026-12-15,GLH,Hydro Power,-2,EXIT,29.8,251.7,-1.0,live,2.0
+2026-12-15,GMFBS,Microfinance,-2,EXIT,24.3,880.0,-1.0,live,2.0
+2026-12-15,GMFIL,Finance,-2,EXIT,27.1,383.1,-1.0,live,2.0
+2026-12-15,GMLI,Life Insurance,-2,EXIT,10.3,790.0,-1.0,live,2.0
+2026-12-15,GRDBL,Development Banks,-2,EXIT,20.7,806.0,-1.0,live,2.0
+2026-12-15,GUFL,Finance,-1,REDUCE,73.4,490.1,-1.0,live,2.0
+2026-12-15,GVL,Hydro Power,-1,REDUCE,67.1,449.0,-1.0,live,2.0
+2026-12-15,HATHY,Investment,-1,REDUCE,49.4,415.0,-1.0,live,2.0
+2026-12-15,HBL,Commercial Banks,0,HOLD,58.6,203.0,-1.0,live,2.0
+2026-12-15,HDHPC,Hydro Power,-2,EXIT,28.1,203.9,-1.0,live,2.0
+2026-12-15,HDL,Manufacturing And Processing,0,HOLD,59.2,1294.8,-1.0,live,2.0
+2026-12-15,HEI,Non Life Insurance,-2,EXIT,31.4,417.3,-1.0,live,2.0
+2026-12-15,HFIN,Hotels And Tourism,-2,EXIT,15.4,449.0,-1.0,live,2.0
+2026-12-15,HHL,Hydro Power,0,HOLD,51.7,334.0,-1.0,live,2.0
+2026-12-15,HIDCL,Investment,-2,EXIT,39.9,238.1,-1.0,live,2.0
+2026-12-15,HIMSTAR,Hydro Power,-2,EXIT,14.8,598.9,-1.0,live,2.0
+2026-12-15,HLBSL,Microfinance,-2,EXIT,36.3,771.0,-1.0,live,2.0
+2026-12-15,HLI,Life Insurance,-2,EXIT,34.1,287.0,-1.0,live,2.0
+2026-12-15,HPPL,Hydro Power,1,BUY,81.7,405.6,-1.0,live,2.0
+2026-12-15,HRL,Others,-2,EXIT,18.8,419.8,-1.0,live,2.0
+2026-12-15,HURJA,Hydro Power,1,BUY,86.3,274.6,-1.0,live,2.0
+2026-12-15,ICFC,Finance,0,HOLD,67.9,611.0,-1.0,live,2.0
+2026-12-15,IGI,Non Life Insurance,-1,REDUCE,52.8,367.8,-1.0,live,2.0
+2026-12-15,IHL,Hydro Power,-1,REDUCE,33.5,297.0,-1.0,live,2.0
+2026-12-15,ILBS,Microfinance,-2,EXIT,36.0,865.0,-1.0,live,2.0
+2026-12-15,ILI,Life Insurance,-1,REDUCE,56.7,421.0,-1.0,live,2.0
+2026-12-15,JBBL,Development Banks,2,STRONG BUY,82.9,346.1,-1.0,live,2.0
+2026-12-15,JBLB,Microfinance,-1,REDUCE,45.7,1201.5,-1.0,live,2.0
+2026-12-15,JFL,Finance,-2,EXIT,5.5,247.0,-1.0,live,2.0
+2026-12-15,JHAPA,Others,-2,EXIT,35.6,760.0,-1.0,live,2.0
+2026-12-15,JOSHI,Hydro Power,-2,EXIT,21.0,246.0,-1.0,live,2.0
+2026-12-15,JSLBB,Microfinance,-2,EXIT,12.1,790.0,-1.0,live,2.0
+2026-12-15,KAHL,Hydro Power,-1,REDUCE,48.3,391.0,-1.0,live,2.0
+2026-12-15,KBL,Commercial Banks,0,HOLD,68.7,233.0,-1.0,live,2.0
+2026-12-15,KBSH,Hydro Power,-1,REDUCE,30.4,755.0,-1.0,live,2.0
+2026-12-15,KDL,Hotels And Tourism,-2,EXIT,20.1,441.9,-1.0,live,2.0
+2026-12-15,KHPL,Hydro Power,-2,EXIT,14.4,524.0,-1.0,live,2.0
+2026-12-15,KKHC,Hydro Power,-1,REDUCE,59.0,244.2,-1.0,live,2.0
+2026-12-15,KMCDB,Microfinance,-1,REDUCE,45.8,730.0,-1.0,live,2.0
+2026-12-15,KPCL,Hydro Power,0,HOLD,44.1,455.4,-1.0,live,2.0
+2026-12-15,KSBBL,Development Banks,2,STRONG BUY,76.8,476.0,-1.0,live,2.0
+2026-12-15,LBBL,Development Banks,2,STRONG BUY,84.9,518.0,-1.0,live,2.0
+2026-12-15,LEC,Hydro Power,-1,REDUCE,64.7,222.0,-1.0,live,2.0
+2026-12-15,LICN,Life Insurance,-2,EXIT,27.8,778.0,-1.0,live,2.0
+2026-12-15,LLBS,Microfinance,-1,REDUCE,48.2,771.0,-1.0,live,2.0
+2026-12-15,LSL,Commercial Banks,0,HOLD,45.1,274.0,-1.0,live,2.0
+2026-12-15,MABEL,Hydro Power,-1,REDUCE,40.8,460.0,-1.0,live,2.0
+2026-12-15,MAKAR,Hydro Power,0,HOLD,72.8,455.0,-1.0,live,2.0
+2026-12-15,MANDU,Hydro Power,1,BUY,82.4,837.0,-1.0,live,2.0
+2026-12-15,MATRI,Microfinance,-1,REDUCE,53.9,630.0,-1.0,live,2.0
+2026-12-15,MBJC,Hydro Power,0,HOLD,66.3,329.0,-1.0,live,2.0
+2026-12-15,MBL,Commercial Banks,0,HOLD,66.2,278.5,-1.0,live,2.0
+2026-12-15,MCHL,Hydro Power,-1,REDUCE,34.0,248.0,-1.0,live,2.0
+2026-12-15,MDB,Development Banks,-1,REDUCE,41.2,515.0,-1.0,live,2.0
+2026-12-15,MEHL,Hydro Power,0,HOLD,44.7,241.0,-1.0,live,2.0
+2026-12-15,MEL,Hydro Power,-1,REDUCE,28.8,205.2,-1.0,live,2.0
+2026-12-15,MEN,Hydro Power,0,HOLD,75.9,568.3,-1.0,live,2.0
+2026-12-15,MEPDL,Hydro Power,-1,REDUCE,51.9,558.2,-1.0,live,2.0
+2026-12-15,MERO,Microfinance,-1,REDUCE,50.5,557.0,-1.0,live,2.0
+2026-12-15,MFIL,Finance,-1,REDUCE,41.4,670.0,-1.0,live,2.0
+2026-12-15,MHCL,Hydro Power,-1,REDUCE,64.3,277.2,-1.0,live,2.0
+2026-12-15,MHL,Hydro Power,0,HOLD,55.3,505.0,-1.0,live,2.0
+2026-12-15,MHNL,Hydro Power,2,STRONG BUY,91.2,274.1,-1.0,live,2.0
+2026-12-15,MKCL,Others,-1,REDUCE,54.0,519.0,-1.0,live,2.0
+2026-12-15,MKHC,Hydro Power,2,STRONG BUY,68.2,256.2,-1.0,live,2.0
+2026-12-15,MKHL,Hydro Power,0,HOLD,47.5,490.0,-1.0,live,2.0
+2026-12-15,MKJC,Hydro Power,-2,EXIT,21.3,274.0,-1.0,live,2.0
+2026-12-15,MLBBL,Microfinance,-2,EXIT,38.9,910.0,-1.0,live,2.0
+2026-12-15,MLBL,Development Banks,-1,REDUCE,44.3,342.9,-1.0,live,2.0
+2026-12-15,MLBS,Microfinance,-2,EXIT,20.4,870.1,-1.0,live,2.0
+2026-12-15,MLBSL,Microfinance,-1,REDUCE,66.8,1010.0,-1.0,live,2.0
+2026-12-15,MMKJL,Hydro Power,-2,EXIT,27.1,393.0,-1.0,live,2.0
+2026-12-15,MNBBL,Development Banks,-1,REDUCE,57.5,325.1,-1.0,live,2.0
+2026-12-15,MPFL,Finance,-2,EXIT,24.5,541.0,-1.0,live,2.0
+2026-12-15,MSHL,Hydro Power,0,HOLD,56.3,550.0,-1.0,live,2.0
+2026-12-15,MSLB,Microfinance,-1,REDUCE,47.9,1135.1,-1.0,live,2.0
+2026-12-15,NABBC,Development Banks,-2,EXIT,25.0,550.0,-1.0,live,2.0
+2026-12-15,NABIL,Commercial Banks,1,BUY,72.7,549.9,-1.0,live,2.0
+2026-12-15,NADEP,Microfinance,-2,EXIT,21.4,580.0,-1.0,live,2.0
+2026-12-15,NBL,Commercial Banks,1,BUY,75.6,310.0,-1.0,live,2.0
+2026-12-15,NESDO,Microfinance,-1,REDUCE,47.9,1200.0,-1.0,live,2.0
+2026-12-15,NFS,Finance,-1,REDUCE,29.6,493.0,-1.0,live,2.0
+2026-12-15,NGPL,Hydro Power,-2,EXIT,21.8,386.5,-1.0,live,2.0
+2026-12-15,NHDL,Hydro Power,0,HOLD,55.7,646.0,-1.0,live,2.0
+2026-12-15,NHPC,Hydro Power,-2,EXIT,33.6,244.8,-1.0,live,2.0
+2026-12-15,NICA,Commercial Banks,-2,EXIT,23.0,244.1,-1.0,live,2.0
+2026-12-15,NICL,Non Life Insurance,-1,REDUCE,53.9,409.7,-1.0,live,2.0
+2026-12-15,NICLBSL,Microfinance,-1,REDUCE,62.0,485.5,-1.0,live,2.0
+2026-12-15,NIFRA,Investment,0,HOLD,51.7,238.5,-1.0,live,2.0
+2026-12-15,NIL,Non Life Insurance,-2,EXIT,30.2,524.0,-1.0,live,2.0
+2026-12-15,NIMB,Commercial Banks,1,BUY,71.4,213.2,-1.0,live,2.0
+2026-12-15,NLG,Non Life Insurance,-1,REDUCE,50.6,475.0,-1.0,live,2.0
+2026-12-15,NLIC,Life Insurance,-1,REDUCE,28.5,710.0,-1.0,live,2.0
+2026-12-15,NLICL,Life Insurance,-2,EXIT,39.9,560.0,-1.0,live,2.0
+2026-12-15,NMB,Commercial Banks,2,STRONG BUY,85.7,278.0,-1.0,live,2.0
+2026-12-15,NMBMF,Microfinance,-2,EXIT,31.1,583.0,-1.0,live,2.0
+2026-12-15,NMFBS,Microfinance,-1,REDUCE,56.4,1127.0,-1.0,live,2.0
+2026-12-15,NMIC,Non Life Insurance,-2,EXIT,21.9,655.0,-1.0,live,2.0
+2026-12-15,NMLBBL,Microfinance,-2,EXIT,27.2,451.2,-1.0,live,2.0
+2026-12-15,NRIC,Others,-2,EXIT,11.8,793.0,-1.0,live,2.0
+2026-12-15,NRM,Others,-2,EXIT,25.4,278.3,-1.0,live,2.0
+2026-12-15,NRN,Investment,-2,EXIT,21.1,1360.0,-1.0,live,2.0
+2026-12-15,NTC,Others,2,STRONG BUY,84.0,931.0,-1.0,live,2.0
+2026-12-15,NUBL,Microfinance,-1,REDUCE,47.8,587.0,-1.0,live,2.0
+2026-12-15,NWCL,Others,-2,EXIT,9.9,371.0,-1.0,live,2.0
+2026-12-15,NYADI,Hydro Power,-2,EXIT,12.2,314.0,-1.0,live,2.0
+2026-12-15,OHL,Hotels And Tourism,-1,REDUCE,31.6,630.0,-1.0,live,2.0
+2026-12-15,OMPL,Manufacturing And Processing,-2,EXIT,10.6,600.0,-1.0,live,2.0
+2026-12-15,PCBL,Commercial Banks,1,BUY,73.4,275.8,-1.0,live,2.0
+2026-12-15,PCIL,Manufacturing And Processing,-2,EXIT,19.1,515.2,-1.0,live,2.0
+2026-12-15,PFL,Finance,-1,REDUCE,55.9,293.0,-1.0,live,2.0
+2026-12-15,PHCL,Hydro Power,1,BUY,83.6,377.0,-1.0,live,2.0
+2026-12-15,PMHPL,Hydro Power,-1,REDUCE,45.1,304.0,-1.0,live,2.0
+2026-12-15,PMLI,Life Insurance,-2,EXIT,35.2,362.0,-1.0,live,2.0
+2026-12-15,PPCL,Hydro Power,2,STRONG BUY,74.9,344.0,-1.0,live,2.0
+2026-12-15,PPL,Hydro Power,-2,EXIT,36.7,313.6,-1.0,live,2.0
+2026-12-15,PRIN,Non Life Insurance,0,HOLD,67.8,594.0,-1.0,live,2.0
+2026-12-15,PROFL,Finance,-2,EXIT,12.3,345.0,-1.0,live,2.0
+2026-12-15,PRVU,Commercial Banks,0,HOLD,48.6,186.1,-1.0,live,2.0
+2026-12-15,PURE,Others,-2,EXIT,28.8,647.5,-1.0,live,2.0
+2026-12-15,RADHI,Hydro Power,-2,EXIT,18.9,650.0,-1.0,live,2.0
+2026-12-15,RAWA,Hydro Power,0,HOLD,55.5,415.4,-1.0,live,2.0
+2026-12-15,RBCL,Non Life Insurance,0,HOLD,43.5,14450.0,-1.0,live,2.0
+2026-12-15,RFPL,Hydro Power,0,HOLD,62.4,380.7,-1.0,live,2.0
+2026-12-15,RHGCL,Hydro Power,-2,EXIT,30.4,245.0,-1.0,live,2.0
+2026-12-15,RHPL,Hydro Power,-2,EXIT,25.3,159.7,-1.0,live,2.0
+2026-12-15,RIDI,Hydro Power,-2,EXIT,25.6,316.6,-1.0,live,2.0
+2026-12-15,RLEL,Hydro Power,-1,REDUCE,36.3,571.0,-1.0,live,2.0
+2026-12-15,RLFL,Finance,-2,EXIT,21.0,381.0,-1.0,live,2.0
+2026-12-15,RNLI,Life Insurance,2,STRONG BUY,74.9,439.4,-1.0,live,2.0
+2026-12-15,RSDC,Microfinance,-2,EXIT,38.1,565.0,-1.0,live,2.0
+2026-12-15,RSML,Manufacturing And Processing,-1,REDUCE,57.6,2720.0,-1.0,live,2.0
+2026-12-15,RURU,Hydro Power,0,HOLD,44.4,590.9,-1.0,live,2.0
+2026-12-15,SABBL,Development Banks,-2,EXIT,7.3,729.0,-1.0,live,2.0
+2026-12-15,SADBL,Development Banks,-2,EXIT,35.6,372.2,-1.0,live,2.0
+2026-12-15,SAGAR,Manufacturing And Processing,-2,EXIT,8.8,1405.5,-1.0,live,2.0
+2026-12-15,SAHAS,Hydro Power,0,HOLD,77.8,743.7,-1.0,live,2.0
+2026-12-15,SAIL,Manufacturing And Processing,-2,EXIT,13.1,795.0,-1.0,live,2.0
+2026-12-15,SALICO,Non Life Insurance,-2,EXIT,31.5,485.0,-1.0,live,2.0
+2026-12-15,SANIMA,Commercial Banks,1,BUY,76.8,405.2,-1.0,live,2.0
+2026-12-15,SANVI,Hydro Power,-1,REDUCE,51.0,475.4,-1.0,live,2.0
+2026-12-15,SAPDBL,Development Banks,-2,EXIT,26.1,545.0,-1.0,live,2.0
+2026-12-15,SAPIL,Manufacturing And Processing,-1,REDUCE,35.4,816.6,-1.0,live,2.0
+2026-12-15,SARBTM,Manufacturing And Processing,-2,EXIT,39.7,665.0,-1.0,live,2.0
+2026-12-15,SBI,Commercial Banks,0,HOLD,57.3,415.5,-1.0,live,2.0
+2026-12-15,SBL,Commercial Banks,0,HOLD,53.0,433.0,-1.0,live,2.0
+2026-12-15,SCB,Commercial Banks,-1,REDUCE,48.9,644.0,-1.0,live,2.0
+2026-12-15,SGHC,Hydro Power,0,HOLD,80.7,364.1,-1.0,live,2.0
+2026-12-15,SGHL,Hydro Power,-1,REDUCE,58.9,445.0,-1.0,live,2.0
+2026-12-15,SGIC,Non Life Insurance,-2,EXIT,16.7,369.0,-1.0,live,2.0
+2026-12-15,SHEL,Hydro Power,2,STRONG BUY,65.2,305.6,-1.0,live,2.0
+2026-12-15,SHINE,Development Banks,0,HOLD,68.6,405.0,-1.0,live,2.0
+2026-12-15,SHIVM,Manufacturing And Processing,-1,REDUCE,45.9,664.9,-1.0,live,2.0
+2026-12-15,SHL,Hotels And Tourism,0,HOLD,60.6,559.0,-1.0,live,2.0
+2026-12-15,SHLB,Microfinance,-1,REDUCE,63.7,1210.0,-1.0,live,2.0
+2026-12-15,SHPC,Hydro Power,1,BUY,86.5,567.2,-1.0,live,2.0
+2026-12-15,SICL,Non Life Insurance,-2,EXIT,26.3,515.0,-1.0,live,2.0
+2026-12-15,SIFC,Finance,-2,EXIT,38.6,450.0,-1.0,live,2.0
+2026-12-15,SIKLES,Hydro Power,-1,REDUCE,52.1,506.0,-1.0,live,2.0
+2026-12-15,SINDU,Development Banks,-2,EXIT,17.9,389.5,-1.0,live,2.0
+2026-12-15,SIPD,Hydro Power,-1,REDUCE,37.2,511.0,-1.0,live,2.0
+2026-12-15,SJCL,Hydro Power,-1,REDUCE,29.0,238.9,-1.0,live,2.0
+2026-12-15,SJLIC,Life Insurance,0,HOLD,50.9,421.6,-1.0,live,2.0
+2026-12-15,SKBBL,Microfinance,-2,EXIT,34.1,718.4,-1.0,live,2.0
+2026-12-15,SKHEL,Hydro Power,-2,EXIT,8.9,673.2,-1.0,live,2.0
+2026-12-15,SKHL,Hydro Power,-1,REDUCE,32.8,582.3,-1.0,live,2.0
+2026-12-15,SLBBL,Microfinance,-1,REDUCE,52.4,811.9,-1.0,live,2.0
+2026-12-15,SLBSL,Microfinance,-2,EXIT,8.4,714.0,-1.0,live,2.0
+2026-12-15,SMATA,Microfinance,-2,EXIT,35.8,578.0,-1.0,live,2.0
+2026-12-15,SMB,Microfinance,-1,REDUCE,44.6,1750.0,-1.0,live,2.0
+2026-12-15,SMFBS,Microfinance,0,HOLD,57.0,1298.7,-1.0,live,2.0
+2026-12-15,SMH,Hydro Power,0,HOLD,59.9,576.0,-1.0,live,2.0
+2026-12-15,SMHL,Hydro Power,0,HOLD,64.5,485.6,-1.0,live,2.0
+2026-12-15,SMJC,Hydro Power,-2,EXIT,25.7,418.0,-1.0,live,2.0
+2026-12-15,SMPDA,Microfinance,-1,REDUCE,50.7,679.0,-1.0,live,2.0
+2026-12-15,SNLI,Life Insurance,0,HOLD,54.4,410.7,-1.0,live,2.0
+2026-12-15,SNORL,Hydro Power,-1,REDUCE,41.7,725.8,-1.0,live,2.0
+2026-12-15,SOHL,Hydro Power,-1,REDUCE,50.3,598.0,-1.0,live,2.0
+2026-12-15,SONA,Manufacturing And Processing,-2,EXIT,37.7,413.5,-1.0,live,2.0
+2026-12-15,SOPL,Manufacturing And Processing,-2,EXIT,20.6,496.0,-1.0,live,2.0
+2026-12-15,SPC,Hydro Power,2,STRONG BUY,74.7,442.0,-1.0,live,2.0
+2026-12-15,SPDL,Hydro Power,-2,EXIT,28.2,341.0,-1.0,live,2.0
+2026-12-15,SPHL,Hydro Power,-2,EXIT,31.7,405.0,-1.0,live,2.0
+2026-12-15,SPIL,Non Life Insurance,-2,EXIT,29.0,558.0,-1.0,live,2.0
+2026-12-15,SPL,Hydro Power,-2,EXIT,16.0,523.0,-1.0,live,2.0
+2026-12-15,SRLI,Life Insurance,2,STRONG BUY,70.0,365.7,-1.0,live,2.0
+2026-12-15,SSHL,Hydro Power,-1,REDUCE,39.9,195.0,-1.0,live,2.0
+2026-12-15,STC,Tradings,1,BUY,86.3,5730.0,-1.0,live,2.0
+2026-12-15,SWASTIK,Microfinance,-2,EXIT,14.3,1357.9,-1.0,live,2.0
+2026-12-15,SWBBL,Microfinance,-2,EXIT,32.6,680.3,-1.0,live,2.0
+2026-12-15,SWMF,Microfinance,0,HOLD,65.7,587.5,-1.0,live,2.0
+2026-12-15,SYPNL,Manufacturing And Processing,-2,EXIT,23.4,1028.1,-1.0,live,2.0
+2026-12-15,TAMOR,Hydro Power,0,HOLD,57.6,610.5,-1.0,live,2.0
+2026-12-15,TPC,Hydro Power,2,STRONG BUY,77.1,372.8,-1.0,live,2.0
+2026-12-15,TPKHL,Hydro Power,-1,REDUCE,38.6,398.5,-1.0,live,2.0
+2026-12-15,TRH,Hotels And Tourism,-1,REDUCE,39.8,850.0,-1.0,live,2.0
+2026-12-15,TSHL,Hydro Power,-2,EXIT,22.9,320.3,-1.0,live,2.0
+2026-12-15,TTL,Others,-2,EXIT,20.7,501.7,-1.0,live,2.0
+2026-12-15,TVCL,Hydro Power,-2,EXIT,17.7,252.0,-1.0,live,2.0
+2026-12-15,UAIL,Non Life Insurance,-2,EXIT,27.4,351.7,-1.0,live,2.0
+2026-12-15,UHEWA,Hydro Power,0,HOLD,72.5,595.8,-1.0,live,2.0
+2026-12-15,ULBSL,Microfinance,-2,EXIT,17.8,2643.3,-1.0,live,2.0
+2026-12-15,ULHC,Hydro Power,-1,REDUCE,33.2,318.0,-1.0,live,2.0
+2026-12-15,UMHL,Hydro Power,-2,EXIT,21.5,491.0,-1.0,live,2.0
+2026-12-15,UMRH,Hydro Power,-1,REDUCE,49.2,468.0,-1.0,live,2.0
+2026-12-15,UNHPL,Hydro Power,0,HOLD,41.0,385.9,-1.0,live,2.0
+2026-12-15,UNL,Manufacturing And Processing,-1,REDUCE,61.6,47000.0,-1.0,live,2.0
+2026-12-15,UNLB,Microfinance,-2,EXIT,31.4,1140.8,-1.0,live,2.0
+2026-12-15,UPCL,Hydro Power,-1,REDUCE,41.0,319.4,-1.0,live,2.0
+2026-12-15,UPPER,Hydro Power,0,HOLD,55.5,187.5,-1.0,live,2.0
+2026-12-15,USHEC,Hydro Power,0,HOLD,78.2,527.0,-1.0,live,2.0
+2026-12-15,USHL,Hydro Power,-2,EXIT,25.9,466.0,-1.0,live,2.0
+2026-12-15,USLB,Microfinance,-2,EXIT,13.4,816.0,-1.0,live,2.0
+2026-12-15,VLBS,Microfinance,-2,EXIT,22.2,579.0,-1.0,live,2.0
+2026-12-15,VLUCL,Hydro Power,-2,EXIT,28.2,298.0,-1.0,live,2.0
+2026-12-15,YMHL,Hydro Power,-1,REDUCE,32.3,407.4,-1.0,live,2.0
