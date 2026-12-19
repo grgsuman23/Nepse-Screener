@@ -595,7 +595,7 @@ R.market = function(){
 function bookCloseHTML(L){
   if(!L||!L.length) return '';
   const pct=v=>isNum(v)?fmt.n(v,v%1?2:0)+'%':'–', mine=heldSymbols();
-  return `<div class="panel mt"><div class="panel-head"><div><h2>Upcoming book closures</h2><p class="sub">Next 45 days, from NEPSE company notices. Hold the shares on the book-close date to get the dividend or bonus.</p></div></div>
+  return `<div class="panel mt"><div class="panel-head"><div><h2>Upcoming book closures</h2><p class="sub">Next 45 days, from NEPSE company notices. You must own the shares on the book-close date to get the dividend or bonus; with T+2 settlement, buy at least three trading days before.</p></div></div>
   <div class="tbl" style="max-height:420px"><table><thead><tr><th></th><th>Stock</th><th>Book close</th><th class="num">Cash</th><th class="num">Cash yield</th><th class="num">Bonus</th><th>AGM</th><th>Call</th></tr></thead><tbody>
   ${L.map(x=>`<tr class="row" onclick="openStock('${x.symbol}')"><td style="width:28px">${starBtn(x.symbol)}</td><td><span class="sym">${x.symbol}${mine.has(x.symbol)?' <span class="chip" style="font-size:11px;padding:1px 6px">held</span>':''}</span><span class="nm">${esc(x.sector||'')}</span></td>
     <td>${esc(x.book_close)} <span class="faint">(${x.days===0?'today':x.days+'d'})</span></td><td class="num">${pct(x.cash_pct)}</td><td class="num">${fmt.p(x.cash_yield)}</td><td class="num">${pct(x.bonus_pct)}</td><td>${esc(x.agm_date||'')}</td><td>${x.stance?callLbl(x.stance):''}</td></tr>`).join('')}</tbody></table></div></div>`;
@@ -1124,7 +1124,7 @@ function corpHTML(r, c){
       <div><span>Bonus shares</span><b>${pct(nx.bonus_pct)}</b></div>
       <div><span>AGM</span><b>${esc(nx.agm_date||'–')}</b></div>
       <div><span>Announced</span><b>${esc(nx.announced)}</b></div></div>
-    <p class="mut" style="font-size:13.5px;margin:8px 0 0">To get the dividend you must hold the shares on the book-close date. ${isNum(nx.bonus_adj)?`After it, NEPSE cuts the price by about ${fmt.p(nx.bonus_adj)} for the bonus shares; the screener rescales its history, stops and targets, so a stop you set by hand needs the same cut. `:''}${isNum(nx.cash_rs)?'The cash dividend also comes off the price, and the screener does not move stops for it.':''}</p></div>`
+    <p class="mut" style="font-size:13.5px;margin:8px 0 0">To get the dividend or bonus you must own the shares on the book-close date. Trades settle two trading days later (T+2), so buy at least three trading days before it; your broker can confirm the cut-off. ${isNum(nx.bonus_adj)?`After it, NEPSE cuts the price by about ${fmt.p(nx.bonus_adj)} for the bonus shares; the screener rescales its history, stops and targets, so a stop you set by hand needs the same cut. `:''}${isNum(nx.cash_rs)?'The cash dividend also comes off the price, and the screener does not move stops for it.':''}</p></div>`
     :'<div class="panel"><h2>Book close</h2><p class="mut">None announced.'+(c.last_book_close?' Last book close: '+esc(c.last_book_close)+'.':'')+'</p></div>';
   const hist=(c.history||[]).length?`<div class="panel mt"><h2>Dividend history</h2><div class="tbl" style="max-height:none"><table><thead><tr><th>Fiscal year</th><th>Announced</th><th class="num">Cash</th><th class="num">Bonus</th></tr></thead><tbody>
     ${c.history.map(x=>`<tr><td>${esc(x.fiscal_year||'')}</td><td>${esc(x.announced)}</td><td class="num">${pct(x.cash_pct)}</td><td class="num">${pct(x.bonus_pct)}</td></tr>`).join('')}</tbody></table></div>

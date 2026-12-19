@@ -442,6 +442,9 @@ class Pipeline:
         if self.nepse is None:
             return None
         try:
+            if self.nepse.market_open():
+                log.info("Floorsheet skipped: the market is open (it would be a partial day)")
+                return None
             df = self.nepse.floorsheet()
             d = store.write_floorsheet(self.paths, df, df.attrs.get("brokers", {}))
             log.info("Floorsheet %s: %s trades, %d broker-stock rows", d, df.attrs.get("trades"), len(df))

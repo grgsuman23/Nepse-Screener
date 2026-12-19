@@ -16,7 +16,8 @@ def by_symbol(notices: pd.DataFrame, today: pd.Timestamp, close: dict | None = N
     out: dict[str, dict] = {}
     for sym, g in n.groupby("symbol"):
         rec: dict = {}
-        up = g[(g["book_close"] >= today.normalize())].sort_values("book_close")
+        # the last price date is a trading day already settled, so only later book closes count
+        up = g[(g["book_close"] > today.normalize())].sort_values("book_close")
         if len(up):
             r = up.iloc[0]
             cash, bonus = _num(r["cash_pct"]), _num(r["bonus_pct"])
@@ -43,7 +44,7 @@ def by_symbol(notices: pd.DataFrame, today: pd.Timestamp, close: dict | None = N
         if hist:
             rec["history"] = hist
         bc = g.dropna(subset=["book_close"]).sort_values("book_close", ascending=False)
-        bc = bc[bc["book_close"] < today.normalize()]
+        bc = bc[bc["book_close"] <= today.normalize()]
         if len(bc):
             rec["last_book_close"] = bc["book_close"].iloc[0].strftime("%Y-%m-%d")
         if rec:
