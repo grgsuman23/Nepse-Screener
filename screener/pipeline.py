@@ -407,6 +407,52 @@ class Pipeline:
         self.save_status()
         return ok
 
+    def update_notices(self, symbols: list[str] | None = None, limit: int | None = None) -> int:
+        """Dividend declarations, AGM and book-close notices from NEPSE."""
+        if self.nepse is None:
+            self._mark("nepse_api:notices", False, "NEPSE API unavailable")
+            return 0
+        uni = store.read_universe(self.paths)
+        symbols = symbols or uni["symbol"].tolist()
+        if limit:
+            symbols = symbols[:limit]
+        ids = self.nepse.company_ids()
+        frames, ok, fail = [], 0, 0
+        for i, sym in enumerate(symbols, 1):
+            try:
+                df = self.nepse.notices(sym, ids.get(sym))
+                if len(df):
+                    frames.append(df)
+                ok += 1
+            except Exception as e:  # noqa: BLE001
+                fail += 1
+                log.debug("notices failed for %s: %s", sym, e)
+            if i % 50 == 0:
+                log.info("  notices %d/%d", i, len(symbols))
+        if frames:
+            alln = pd.concat(frames, ignore_index=True)
+            store.write_notices(self.paths, alln)
+            log.info("Notices: %d for %d companies (%d failed)", len(alln), alln["symbol"].nunique(), fail)
+        self._mark("nepse_api:notices", ok > 0, f"{ok} companies, {fail} failed")
+        self.save_status()
+        return ok
+
+    def update_floorsheet(self) -> str | None:
+        """Save today's floorsheet as broker x stock totals (NEPSE keeps only the latest day)."""
+        if self.nepse is None:
+            return None
+        try:
+            df = self.nepse.floorsheet()
+            d = store.write_floorsheet(self.paths, df, df.attrs.get("brokers", {}))
+            log.info("Floorsheet %s: %s trades, %d broker-stock rows", d, df.attrs.get("trades"), len(df))
+            self._mark("nepse_api:floorsheet", d is not None, f"{d}: {df.attrs.get('trades')} trades")
+            self.save_status()
+            return d
+        except Exception as e:  # noqa: BLE001
+            log.warning("Floorsheet failed: %s", e)
+            self._mark("nepse_api:floorsheet", False, str(e)[:200])
+            return None
+
     # ------------------------------------------------------------ fundamentals
     def update_fundamentals(self, symbols: list[str] | None = None, limit: int | None = None) -> pd.DataFrame:
         uni = store.read_universe(self.paths)

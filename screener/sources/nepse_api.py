@@ -177,6 +177,23 @@ class NepseApi:
         data = self.n.requestGETAPI(url=f"/api/nots/application/reports/{cid}")
         return normalize_reports(symbol, data if isinstance(data, list) else [])
 
+    def notices(self, symbol: str, company_id: int | None = None) -> pd.DataFrame:
+        """Dividend declarations and AGM / book-close notices the company has
+        filed with NEPSE (history from about 2021)."""
+        cid = company_id or self.company_ids().get(symbol)
+        if cid is None:
+            return pd.DataFrame()
+        rows = []
+        for kind in ("dividend", "agm"):
+            data = self.n.requestGETAPI(url=f"/api/nots/application/{kind}/{cid}")
+            rows.append(normalize_notices(symbol, kind, data if isinstance(data, list) else []))
+        return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
+
+    def floorsheet(self) -> pd.DataFrame:
+        """Every trade of the latest trading day (NEPSE serves no older days)."""
+        data = self.n.getFloorSheet()
+        return normalize_floorsheet(data or [])
+
     def index_history(self) -> pd.DataFrame:
         """NEPSE index daily graph -> DataFrame[date, close]."""
         data = self.n.getDailyNepseIndexGraph()
@@ -231,6 +248,96 @@ def normalize_reports(symbol: str, records: list[dict]) -> pd.DataFrame:
                      "profit": profit, "paid_up": paid, "submitted": str(sub)[:10], "eps_fixed": fixed,
                      "status": r.get("applicationStatus")})
     return pd.DataFrame(rows)
+
+
+NOTICE_COLS = ["symbol", "kind", "announced", "fiscal_year", "cash_pct", "bonus_pct", "book_close", "agm_date", "headline"]
+
+
+def _clean_text(x) -> str:
+    import html as _h
+    import re as _re
+    t = _re.sub(r"<[^>]+>", " ; ", str(x or ""))
+    return _re.sub(r"\s+", " ", _h.unescape(t)).strip(" ;")
+
+
+def resolve_date(text: str | None, ref: pd.Timestamp | None) -> str | None:
+    """Notices mix dd/mm/yyyy and mm/dd/yyyy (and a few Bikram Sambat years).
+    Pick the reading that falls closest after the notice date."""
+    import re as _re
+    if not text:
+        return None
+    m = _re.match(r"\s*(\d{1,4})[/\-](\d{1,2})[/\-](\d{1,4})", text)
+    if not m:
+        return None
+    a, b, c = (int(x) for x in m.groups())
+    if a > 1900:          # yyyy-mm-dd
+        cands = [(a, b, c)]
+    elif c > 2050 or c < 1990:   # Bikram Sambat or junk
+        return None
+    else:
+        cands = [(c, b, a), (c, a, b)]   # dd/mm, mm/dd
+    best = None
+    for y, mo, d in cands:
+        try:
+            t = pd.Timestamp(year=y, month=mo, day=d)
+        except ValueError:
+            continue
+        if ref is None or pd.isna(ref):
+            best = best or t
+            continue
+        gap = (t - ref).days
+        if -15 <= gap <= 240 and (best is None or abs(gap - 20) < abs((best - ref).days - 20)):
+            best = t
+    return best.strftime("%Y-%m-%d") if best is not None else None
+
+
+def normalize_notices(symbol: str, kind: str, records: list[dict]) -> pd.DataFrame:
+    import re as _re
+    rows = []
+    for r in records:
+        cn = r.get("companyNews") or {}
+        txt = _clean_text(cn.get("newsBody"))
+        ann = pd.to_datetime(str(cn.get("addedDate") or "")[:10], errors="coerce")
+        if pd.isna(ann):
+            continue
+        def grab(pat):
+            m = _re.search(pat, txt, _re.I)
+            return m.group(1) if m else None
+        num = lambda v: float(v) if v not in (None, "") else None  # noqa: E731
+        rows.append({
+            "symbol": symbol, "kind": kind, "announced": ann.strftime("%Y-%m-%d"),
+            "fiscal_year": grab(r"Fiscal Year:\s*([\d]{4}[\-/][\d]{2,4})"),
+            "cash_pct": num(grab(r"Cash Dividend:\s*([\d.]+)")),
+            "bonus_pct": num(grab(r"Bonus Shares?:\s*([\d.]+)")),
+            "book_close": resolve_date(grab(r"Book Close Date:\s*([\d/\-]+)"), ann),
+            "agm_date": resolve_date(grab(r"(?:AGM|SGM) Date:\s*([\d/\-]+)"), ann),
+            "headline": _clean_text(cn.get("newsHeadline"))[:160],
+        })
+    return pd.DataFrame(rows, columns=NOTICE_COLS)
+
+
+def normalize_floorsheet(records: list[dict]) -> pd.DataFrame:
+    """Trades -> one row per stock and broker: shares and rupees bought and sold."""
+    if not records:
+        return pd.DataFrame()
+    df = pd.DataFrame(records)
+    df = df.rename(columns={"stockSymbol": "symbol", "contractQuantity": "qty", "contractAmount": "amt",
+                            "buyerMemberId": "buyer", "sellerMemberId": "seller", "businessDate": "date"})
+    df["qty"] = pd.to_numeric(df["qty"], errors="coerce")
+    df["amt"] = pd.to_numeric(df["amt"], errors="coerce")
+    b = df.groupby(["date", "symbol", "buyer"])[["qty", "amt"]].sum().rename(columns={"qty": "buy_qty", "amt": "buy_amt"})
+    s = df.groupby(["date", "symbol", "seller"])[["qty", "amt"]].sum().rename(columns={"qty": "sell_qty", "amt": "sell_amt"})
+    b.index = b.index.set_names("broker", level=2)
+    s.index = s.index.set_names("broker", level=2)
+    out = b.join(s, how="outer").fillna(0).reset_index()
+    out["broker"] = out["broker"].astype(str)
+    names = {}
+    for col, nm in (("buyer", "buyerBrokerName"), ("seller", "sellerBrokerName")):
+        if nm in df:
+            names.update(dict(zip(df[col].astype(str), df[nm])))
+    out.attrs["brokers"] = names
+    out.attrs["trades"] = len(df)
+    return out
 
 
 def try_create() -> NepseApi | None:

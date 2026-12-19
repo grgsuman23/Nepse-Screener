@@ -224,7 +224,7 @@ def fundamentals_stale(paths, days: int) -> bool:
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="NEPSE technical + fundamental screener")
-    p.add_argument("command", choices=["diagnose", "universe", "backfill", "update", "fundamentals", "reports", "analyze",
+    p.add_argument("command", choices=["diagnose", "universe", "backfill", "update", "fundamentals", "reports", "notices", "floorsheet", "analyze",
                                        "daily", "intraday", "optimize", "portfolio", "demo"])
     p.add_argument("--limit", type=int, help="only process the first N symbols (testing)")
     p.add_argument("--symbols", help="comma-separated symbols")
@@ -271,8 +271,14 @@ def main(argv=None):
     elif args.command == "fundamentals":
         pl.update_fundamentals(syms, limit=args.limit)
         pl.update_reports(syms, limit=args.limit)
+        pl.update_notices(syms, limit=args.limit)
     elif args.command == "reports":
         pl.update_reports(syms, limit=args.limit)
+        pl.update_notices(syms, limit=args.limit)
+    elif args.command == "notices":
+        pl.update_notices(syms, limit=args.limit)
+    elif args.command == "floorsheet":
+        pl.update_floorsheet()
     elif args.command == "analyze":
         cmd_analyze(cfg, paths, args)
     elif args.command == "daily":
@@ -288,9 +294,11 @@ def main(argv=None):
                 except Exception as e:  # noqa: BLE001
                     log.warning("Universe refresh failed: %s", e)
             pl.update_daily()
+            pl.update_floorsheet()
         if fundamentals_stale(paths, 7):
             pl.update_fundamentals(syms, limit=args.limit)
             pl.update_reports(syms, limit=args.limit)
+            pl.update_notices(syms, limit=args.limit)
         cmd_analyze(cfg, paths, args)
     elif args.command == "intraday":
         cmd_intraday(cfg, paths, args)

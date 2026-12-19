@@ -17,6 +17,8 @@ on:
           - rebackfill     # re-download ALL price history (slow)
           - fundamentals   # refresh EPS / P/E / book value now (+ report history)
           - reports        # NEPSE quarterly-report history (point-in-time fundamentals)
+          - notices        # dividend, AGM and book-close notices
+          - floorsheet     # save the latest day's floorsheet (broker activity)
           - analyze        # rebuild dashboard from stored data
           - optimize       # parameter search for all strategies
           - test           # run the unit tests
@@ -55,6 +57,8 @@ jobs:
             rebackfill)   python run.py backfill --force ;;
             fundamentals) python run.py fundamentals ;;
             reports) python run.py reports && python run.py analyze --no-email ;;
+            notices)      python run.py notices && python run.py analyze --no-email ;;
+            floorsheet)   python run.py floorsheet ;;
             analyze)      python run.py analyze --no-email ;;
             optimize)     python run.py optimize && python run.py analyze --no-email ;;
             test)         python -m pytest -q tests ;;

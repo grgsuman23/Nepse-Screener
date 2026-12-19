@@ -145,3 +145,62 @@ def write_reports(paths: Paths, df: pd.DataFrame) -> None:
     df = df.sort_values(["symbol", "submitted", "fy_start", "quarter"])
     paths.fundamentals.mkdir(parents=True, exist_ok=True)
     df.to_csv(paths.fundamentals / "reports.csv", index=False)
+
+
+NOTICE_KEY = ["symbol", "kind", "announced", "fiscal_year", "book_close"]
+
+
+def read_notices(paths: Paths) -> pd.DataFrame:
+    f = paths.fundamentals / "notices.csv"
+    if not f.exists():
+        return pd.DataFrame()
+    return pd.read_csv(f, dtype={"fiscal_year": str})
+
+
+def write_notices(paths: Paths, df: pd.DataFrame) -> None:
+    old = read_notices(paths)
+    df = pd.concat([old, df], ignore_index=True) if len(old) else df
+    df = df.drop_duplicates([c for c in NOTICE_KEY if c in df], keep="last").sort_values(["symbol", "announced", "kind"])
+    paths.fundamentals.mkdir(parents=True, exist_ok=True)
+    df.to_csv(paths.fundamentals / "notices.csv", index=False)
+
+
+def floorsheet_dir(paths: Paths):
+    return paths.data / "floorsheet"
+
+
+def write_floorsheet(paths: Paths, df: pd.DataFrame, brokers: dict) -> str | None:
+    """Store one day's broker x stock totals in a monthly gzip file."""
+    if df is None or df.empty:
+        return None
+    d = str(df["date"].iloc[0])[:10]
+    fd = floorsheet_dir(paths)
+    fd.mkdir(parents=True, exist_ok=True)
+    f = fd / f"{d[:7]}.csv.gz"
+    old = pd.read_csv(f, dtype={"broker": str}) if f.exists() else pd.DataFrame()
+    if len(old):
+        old = old[old["date"] != d]
+    out = pd.concat([old, df], ignore_index=True) if len(old) else df
+    for c in ("buy_qty", "sell_qty"):
+        out[c] = out[c].round(0).astype("int64")
+    for c in ("buy_amt", "sell_amt"):
+        out[c] = out[c].round(0).astype("int64")
+    out.to_csv(f, index=False, compression="gzip")
+    bf = fd / "brokers.csv"
+    old_b = dict(pd.read_csv(bf, dtype=str).values) if bf.exists() else {}
+    old_b.update({str(k): str(v) for k, v in (brokers or {}).items() if v})
+    pd.DataFrame(sorted(old_b.items(), key=lambda x: int(x[0]) if x[0].isdigit() else 0), columns=["broker", "name"]).to_csv(bf, index=False)
+    return d
+
+
+def read_floorsheet(paths: Paths, sessions: int = 60) -> tuple[pd.DataFrame, dict]:
+    fd = floorsheet_dir(paths)
+    files = sorted(fd.glob("*.csv.gz"))[-4:] if fd.exists() else []
+    if not files:
+        return pd.DataFrame(), {}
+    df = pd.concat([pd.read_csv(f, dtype={"broker": str}) for f in files], ignore_index=True)
+    days = sorted(df["date"].unique())[-sessions:]
+    df = df[df["date"].isin(days)]
+    bf = fd / "brokers.csv"
+    names = dict(pd.read_csv(bf, dtype=str).values) if bf.exists() else {}
+    return df, names
