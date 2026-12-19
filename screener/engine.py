@@ -202,5 +202,14 @@ def build(cfg: dict, paths: Paths, prices: dict[str, pd.DataFrame] | None = None
         w = {k: v[v.index >= s] for k, v in w.items()}
         market = market[market.index >= s]
         sectors = {k: v[v.index >= s] for k, v in sectors.items()}
-    return Analysis(w=w, market=market, sectors=sectors, universe=uni, sector_of=sector_of, name_of=name_of,
+    a = Analysis(w=w, market=market, sectors=sectors, universe=uni, sector_of=sector_of, name_of=name_of,
                     last_traded=last_traded, fundamentals_mode=fund_mode, index_source=index_source, warnings=warnings)
+    # dividend / book-close calendar (display and portfolio notes; not in the score)
+    try:
+        from screener import corporate
+        a.corp = corporate.by_symbol(store.read_notices(paths), a.dates[-1],
+                                     {k: float(v) for k, v in w["close"].ffill().iloc[-1].dropna().items()})
+    except Exception as e:  # noqa: BLE001
+        log.warning("corporate calendar failed: %s", e)
+        a.corp = {}
+    return a

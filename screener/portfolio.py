@@ -168,6 +168,12 @@ def analyze(a: Analysis, holdings: pd.DataFrame, cfg: dict, cgt_flat: float | No
             notes.append("The older trailing stop was breached earlier, but the trend has recovered — stop reset to the recent swing.")
         if bd is None:
             notes.append("Add buy_date to get the exact CGT rate and a precise trailing stop.")
+        nx = ((getattr(a, "corp", None) or {}).get(sym) or {}).get("next")
+        if nx and nx["days"] <= 45:
+            parts = [f"cash {nx['cash_pct']:g}%" if nx.get("cash_pct") else None, f"bonus {nx['bonus_pct']:g}%" if nx.get("bonus_pct") else None]
+            parts = ", ".join(p for p in parts if p)
+            notes.append(f"Book close {nx['book_close']}{' (' + parts + ')' if parts else ''}: hold through that date to qualify. "
+                         "After it, the price is adjusted for any bonus shares; a cash dividend comes off the price.")
         out.append({
             "symbol": sym, "name": r.get("name", ""), "sector": r["sector"], "qty": qty, "wacc": round(wacc, 2),
             "ltp": round(ltp, 2), "cost": round(cost, 0), "value": round(value, 0),

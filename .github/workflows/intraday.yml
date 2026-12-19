@@ -33,5 +33,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data docs/data
           git diff --cached --quiet || git commit -m "Intraday $(TZ=Asia/Kathmandu date +%H:%M) NPT"
-          git pull --rebase --autostash || true
+          git pull --rebase --autostash -X theirs || true
           git push

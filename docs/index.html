@@ -584,12 +584,29 @@ R.market = function(){
   </div>
   <div class="panel mt"><div class="panel-head"><div><h2>Movers</h2></div>
     <div class="seg" id="movSeg">${[['gainers','Gainers'],['losers','Losers'],['turnover_leaders','Turnover'],['volume_spikes','Volume spikes']].map(([k,l])=>`<button data-k="${k}" class="${S.movers===k?'on':''}">${l}</button>`).join('')}</div></div>
-    <div id="movers"></div></div>`;
+    <div id="movers"></div></div>
+  ${bookCloseHTML(m.book_closures)}
+  ${mktBrokersHTML(m.brokers)}`;
   ridgeChart($('#ridge'), m.series, S.range);
   $('#rng').onclick = e => { const n=+e.target.dataset.n; if(!n) return; S.range=n; $$('#rng button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n)); ridgeChart($('#ridge'), m.series, n); };
   drawHeat(); drawMovers();
   $('#movSeg').onclick = e => { const k=e.target.dataset.k; if(!k) return; S.movers=k; $$('#movSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===k)); drawMovers(); };
 };
+function bookCloseHTML(L){
+  if(!L||!L.length) return '';
+  const pct=v=>isNum(v)?fmt.n(v,v%1?2:0)+'%':'–', mine=heldSymbols();
+  return `<div class="panel mt"><div class="panel-head"><div><h2>Upcoming book closures</h2><p class="sub">Next 45 days, from NEPSE company notices. Hold the shares on the book-close date to get the dividend or bonus.</p></div></div>
+  <div class="tbl" style="max-height:420px"><table><thead><tr><th></th><th>Stock</th><th>Book close</th><th class="num">Cash</th><th class="num">Cash yield</th><th class="num">Bonus</th><th>AGM</th><th>Call</th></tr></thead><tbody>
+  ${L.map(x=>`<tr class="row" onclick="openStock('${x.symbol}')"><td style="width:28px">${starBtn(x.symbol)}</td><td><span class="sym">${x.symbol}${mine.has(x.symbol)?' <span class="chip" style="font-size:11px;padding:1px 6px">held</span>':''}</span><span class="nm">${esc(x.sector||'')}</span></td>
+    <td>${esc(x.book_close)} <span class="faint">(${x.days===0?'today':x.days+'d'})</span></td><td class="num">${pct(x.cash_pct)}</td><td class="num">${fmt.p(x.cash_yield)}</td><td class="num">${pct(x.bonus_pct)}</td><td>${esc(x.agm_date||'')}</td><td>${x.stance?callLbl(x.stance):''}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function mktBrokersHTML(B){
+  if(!B||!B.buyers) return '';
+  const t=(h,a,cls)=>`<div><h3 style="margin:0 0 6px;font-size:15px">${h}</h3><div class="tbl" style="max-height:none"><table><thead><tr><th>Broker</th><th class="num">Net bought</th><th class="num">Turnover</th></tr></thead><tbody>
+    ${a.map(y=>`<tr><td>${esc(y.name||'Broker '+y.broker)} <span class="faint">${esc(y.broker)}</span></td><td class="num ${cls}">Rs ${fmt.npr(y.net)}</td><td class="num">Rs ${fmt.npr(y.turnover)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  return `<div class="panel mt"><h2>Brokers: biggest net buyers and sellers</h2><p class="sub">Across all stocks, ${B.sessions===1?'on '+esc(B.to):B.sessions+' sessions to '+esc(B.to)}, from NEPSE's floorsheet. Display only, not part of the score.</p>
+  <div class="grid cols-2">${t('Net buyers',B.buyers.slice(0,8),'up')}${t('Net sellers',B.sellers.slice(0,8),'down')}</div></div>`;
+}
 function drawMovers(){
   const rows=(D.market[S.movers]||[]).map(x=>({...D.by[x.symbol], _v:x.value}));
   const vh = {gainers:'Change',losers:'Change',turnover_leaders:'Turnover',volume_spikes:'Volume vs avg'}[S.movers];
@@ -719,7 +736,7 @@ async function drawDrawer(){
       <span style="margin-left:auto" class="px num">${fmt.n(r.close)}</span><span class="num ${tone(r.chg_pct)}" style="font-size:19px;font-weight:600">${fmt.sp(r.chg_pct,2)}</span>
       ${callR(r)}<span class="num" style="font-size:19px" title="Composite score">${fmt.n(r.score,0)}<span class="faint" style="font-size:14px">/100</span></span>
       <button class="iconbtn" onclick="closeDrawer()" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="tabs" id="dTabs">${[['chart','Chart'],['analysis','Why this call'],['fund','Fundamentals'],['tech','Technicals']].map(([k,l])=>`<button data-k="${k}" class="${S.dtab===k?'on':''}">${l}</button>`).join('')}</div>`;
+    <div class="tabs" id="dTabs">${[['chart','Chart'],['analysis','Why this call'],['fund','Fundamentals'],['flow','Brokers & dividends'],['tech','Technicals']].map(([k,l])=>`<button data-k="${k}" class="${S.dtab===k?'on':''}">${l}</button>`).join('')}</div>`;
   $('#dTabs').onclick=e=>{ const k=e.target.dataset.k; if(k){ S.dtab=k; drawDrawer(); } };
   const b=$('#dBody'); const kv=(l,v)=>`<div><span>${l}</span><b>${v}</b></div>`;
   if(S.dtab==='chart'){
@@ -761,6 +778,11 @@ async function drawDrawer(){
     b.innerHTML=`<div class="grid cols-2"><div class="panel"><h2>${STANCE[r.stance_code]||'No call'}, score ${fmt.n(r.score,0)}</h2><p class="sub">What the model sees today</p><ul class="why">${(r.reasons||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
       <div class="panel"><h2>Factor scores</h2><p class="sub">0 to 100; 60 and above is strong</p>${factorBars(r)}</div></div>
       ${(r.screens||[]).length?`<div class="panel mt"><h2>Screens this stock passes</h2><div class="rule">${r.screens.map(id=>`<span class="chip" onclick="closeDrawer();S.screen='${id}';go('screener')">${esc(D.preset[id]?.name||id)}</span>`).join('')}</div></div>`:''}`;
+  } else if(S.dtab==='flow'){
+    b.innerHTML='<div class="empty">Loading</div>';
+    const h=await getHistory(r.symbol); if(CUR!==r.symbol || S.dtab!=='flow') return;
+    b.innerHTML=corpHTML(r, h&&h.corp)+brokerHTML(h&&h.brokers);
+    $$('#bkW button',b).forEach(x=>x.onclick=()=>{ S.bkw=x.dataset.w; drawDrawer(); });
   } else if(S.dtab==='fund'){
     b.innerHTML=`<div class="panel"><h2>Fundamentals</h2><p class="sub">${r.eps_period?'Latest report '+esc(r.eps_period)+'. ':''}${r.fund_source?'Source: '+esc(r.fund_source)+'. ':''}P/E and P/B use today's price.</p><div class="kv">
       ${kv('EPS',fmt.n(r.eps))}${kv('P/E',fmt.n(r.pe,1))}${kv('Sector median P/E',fmt.n(r.sector_pe_median,1))}${kv('P/E vs sector',fmt.n(r.pe_vs_sector,2)+'×')}
@@ -1092,6 +1114,40 @@ async function drawPF(force){
 /* ======================================================================
    Track record
    ====================================================================== */
+/* Dividends and book closure (NEPSE notices) */
+function corpHTML(r, c){
+  if(!c) return '<div class="panel"><h2>Dividends and book closure</h2><p class="mut">No dividend or AGM notices on file for this company.</p></div>';
+  const nx=c.next, pct=v=>isNum(v)?fmt.n(v,v%1?2:0)+'%':'–';
+  const up=nx?`<div class="panel" style="border-left:4px solid var(--blue)"><h2>Book close ${esc(nx.book_close)} <span class="mut" style="font-weight:400;font-size:15px">(${nx.days===0?'today':nx.days===1?'tomorrow':'in '+nx.days+' days'})</span></h2>
+    <div class="kv" style="grid-template-columns:repeat(4,1fr)">
+      <div><span>Cash dividend</span><b>${pct(nx.cash_pct)}${isNum(nx.cash_rs)?` <span style="font-weight:400">(Rs ${fmt.n(nx.cash_rs)} a share, ${fmt.p(nx.cash_yield)} of the price)</span>`:''}</b></div>
+      <div><span>Bonus shares</span><b>${pct(nx.bonus_pct)}</b></div>
+      <div><span>AGM</span><b>${esc(nx.agm_date||'–')}</b></div>
+      <div><span>Announced</span><b>${esc(nx.announced)}</b></div></div>
+    <p class="mut" style="font-size:13.5px;margin:8px 0 0">To get the dividend you must hold the shares on the book-close date. ${isNum(nx.bonus_adj)?`After it, NEPSE cuts the price by about ${fmt.p(nx.bonus_adj)} for the bonus shares; the screener rescales its history, stops and targets, so a stop you set by hand needs the same cut. `:''}${isNum(nx.cash_rs)?'The cash dividend also comes off the price, and the screener does not move stops for it.':''}</p></div>`
+    :'<div class="panel"><h2>Book close</h2><p class="mut">None announced.'+(c.last_book_close?' Last book close: '+esc(c.last_book_close)+'.':'')+'</p></div>';
+  const hist=(c.history||[]).length?`<div class="panel mt"><h2>Dividend history</h2><div class="tbl" style="max-height:none"><table><thead><tr><th>Fiscal year</th><th>Announced</th><th class="num">Cash</th><th class="num">Bonus</th></tr></thead><tbody>
+    ${c.history.map(x=>`<tr><td>${esc(x.fiscal_year||'')}</td><td>${esc(x.announced)}</td><td class="num">${pct(x.cash_pct)}</td><td class="num">${pct(x.bonus_pct)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="mut" style="font-size:13px;margin:6px 0 0">Percent of face value (usually Rs 100). Source: NEPSE company notices.</p></div>`:'';
+  return up+hist;
+}
+/* Broker activity from the floorsheet (display only) */
+function brokerHTML(B){
+  if(!B) return '<div class="panel mt"><h2>Broker activity</h2><p class="mut">Not collected yet for this stock. The screener saves NEPSE\'s floorsheet after every trading day from 19 Dec 2026.</p></div>';
+  const ws=[['w1','Last day'],['w5','5 days'],['w20','20 days']].filter(([k])=>B[k]); const w=B[S.bkw]&&S.bkw||ws[ws.length>1?1:0][0]; const x=B[w];
+  const row=(y,cls)=>`<tr><td>${esc(y.name||'Broker '+y.broker)} <span class="faint">${esc(y.broker)}</span></td><td class="num ${cls}">${fmt.i(y.net)}</td><td class="num">${fmt.p(Math.abs(y.pct))}</td><td class="num">Rs ${fmt.npr(Math.abs(y.amt))}</td></tr>`;
+  const tb=(t,a,cls)=>`<div class="mt"><h3 style="margin:0 0 6px;font-size:15px">${t}</h3><div class="tbl" style="max-height:none"><table><thead><tr><th>Broker</th><th class="num">Net shares</th><th class="num">Of volume</th><th class="num">Net amount</th></tr></thead><tbody>${a.map(y=>row(y,cls)).join('')||'<tr><td colspan="4" class="empty">None</td></tr>'}</tbody></table></div></div>`;
+  const bal=x.accumulation-x.distribution;
+  return `<div class="panel mt"><div class="panel-head"><div><h2>Broker activity</h2><p class="sub">From NEPSE's floorsheet: which brokers' clients bought and sold, net of their own trades. ${B.days} trading day${B.days>1?'s':''} collected so far.</p></div>
+    <div class="seg" id="bkW">${ws.map(([k,l])=>`<button data-w="${k}" class="${k===w?'on':''}">${l}</button>`).join('')}</div></div>
+    <div class="kv" style="grid-template-columns:repeat(4,1fr)">
+      <div><span>Volume</span><b>${fmt.i(x.volume)} shares</b></div><div><span>Brokers trading</span><b>${x.brokers}</b></div>
+      <div><span>Top 5 net buyers took</span><b class="up">${fmt.p(x.accumulation)} of volume</b></div><div><span>Top 5 net sellers gave</span><b class="down">${fmt.p(x.distribution)} of volume</b></div></div>
+    <p style="font-size:14px;margin:8px 0">${Math.abs(bal)<0.05?'Buying and selling by the biggest brokers roughly balance.':bal>0?'A few brokers are taking more shares than a few others are giving up: buying is concentrated.':'A few brokers are giving up more shares than others are taking: selling is concentrated.'}</p>
+    ${tb('Biggest net buyers',x.buyers,'up')}${tb('Biggest net sellers',x.sellers,'down')}
+    <p class="mut" style="font-size:13px;margin:8px 0 0">The floorsheet names the broker, not the client: one broker's buying can be one institution or many small investors. This isn't part of the score yet. It will be tested against later returns once a few months of floorsheets have been collected.</p></div>`;
+}
+
 /* Exit plan for a buy call (levels from today's close; see screener/exits.py for the evidence) */
 function exitPlanHTML(r){
   const x=r.exit_plan; if(!x) return '';

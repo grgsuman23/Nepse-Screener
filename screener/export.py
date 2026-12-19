@@ -12,7 +12,7 @@ from .engine import Analysis
 from .indicators import INDICATOR_HELP
 from .market import quadrant, regime_label
 from .scoring import CALLS, STANCES, call_label, explain
-from .utils import safe, write_json
+from .utils import log, safe, write_json
 
 SCREENER_FIELDS = [
     "open", "high", "low", "close", "chg_pct", "volume", "turnover", "turnover_sma_20", "vol_ratio", "rsi_14", "rsi_2", "macd",
@@ -49,6 +49,23 @@ def export_all(a: Analysis, paths: Paths, cfg: dict, presets: list[dict], hits: 
     for pid, syms in hits.items():
         for s in syms:
             hit_map.setdefault(s, []).append(pid)
+
+    # ---------------- corporate actions + broker activity (display only)
+    from screener import brokers as _brk, corporate as _corp
+    try:
+        corp = getattr(a, "corp", None)
+        if corp is None:
+            corp = _corp.by_symbol(store.read_notices(paths), last, {k: float(v) for k, v in snap["close"].dropna().items()})
+    except Exception as e:  # noqa: BLE001
+        log.warning("corporate calendar failed: %s", e)
+        corp = {}
+    try:
+        fs, bnames = store.read_floorsheet(paths, 20)
+        brk = _brk.summarize(fs, bnames)
+        brk_mkt = _brk.market_brokers(fs, bnames)
+    except Exception as e:  # noqa: BLE001
+        log.warning("broker summary failed: %s", e)
+        brk, brk_mkt = {}, {}
 
     # ---------------- screener rows
     rows = []
@@ -87,6 +104,12 @@ def export_all(a: Analysis, paths: Paths, cfg: dict, presets: list[dict], hits: 
                     "sessions_left": int(max(p0["max_sessions"] - n_in, 0)), "state": fo["state"],
                     "exit_date": str(a.dates[fo["k"]].date()) if fo["k"] is not None else None,
                     "exit_price": safe(fo["price"], 2) if fo["price"] else None}
+        nx = (corp.get(sym) or {}).get("next")
+        if nx:
+            rec["book_close"] = nx["book_close"]
+        bw = (brk.get(sym) or {}).get("w5")
+        if bw:
+            rec["bk_acc5"] = bw["accumulation"] - bw["distribution"]
         lt = r.get("last_traded")
         rec["last_traded"] = lt.strftime("%Y-%m-%d") if isinstance(lt, pd.Timestamp) else None
         rec["stale"] = bool(isinstance(lt, pd.Timestamp) and (last - lt).days > 7)
@@ -117,6 +140,10 @@ def export_all(a: Analysis, paths: Paths, cfg: dict, presets: list[dict], hits: 
         for k, f in HISTORY_FIELDS.items():
             if f in a.w:
                 obj[k] = _round_list(a.w[f][sym].loc[d], 0 if k == "v" else 2)
+        if sym in corp:
+            obj["corp"] = corp[sym]
+        if sym in brk:
+            obj["brokers"] = brk[sym]
         write_json(hist_dir / f"{sym}.json", obj)
         keep.add(f"{sym}.json")
     for f in (hist_dir.glob("*.json") if n else []):
@@ -152,6 +179,13 @@ def export_all(a: Analysis, paths: Paths, cfg: dict, presets: list[dict], hits: 
         "gainers": top("chg_pct", False), "losers": top("chg_pct", True), "turnover_leaders": top("turnover", False),
         "volume_spikes": top("vol_ratio", False),
     }
+    cal = _corp.calendar(corp, 45)
+    lab = {r["symbol"]: r for r in rows}
+    for c in cal:
+        r = lab.get(c["symbol"], {})
+        c.update(sector=r.get("sector"), stance=r.get("stance"), close=r.get("close"), name=r.get("name"))
+    market["book_closures"] = cal
+    market["brokers"] = brk_mkt
     write_json(out / "market.json", market)
 
     # ---------------- sectors

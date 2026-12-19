@@ -316,7 +316,15 @@ def call_journal(a: Analysis, live: pd.DataFrame, cost: float = 0.009, cfg: dict
             if stance in ("HOLD", None) or pd.isna(stance):
                 continue
             start, end = e["date"].iloc[0], e["date"].iloc[-1]
-            entry = float(e["close"].iloc[0])
+            # price in today's terms: history is adjusted for bonus / right shares,
+            # so the logged close of an older call is rescaled to match it
+            entry_logged = float(e["close"].iloc[0])
+            entry = entry_logged
+            if sym in C.columns:
+                ia = cal.searchsorted(pd.Timestamp(start), side="right") - 1
+                if ia >= 0 and pd.notna(C[sym].iloc[ia]):
+                    entry = float(C[sym].iloc[ia])
+            adj_f = entry / entry_logged if entry_logged else 1.0
             active = end == log_days[-1]
             nxt = groups[n + 1][1] if n + 1 < len(groups) else None
             if sym not in C.columns or not entry:
@@ -357,7 +365,8 @@ def call_journal(a: Analysis, live: pd.DataFrame, cost: float = 0.009, cfg: dict
                 "days": int(len(e)), "active": bool(active), "entry": entry, "now": now,
                 "ret": ret, "net": ret - cost if buy else ret,
                 "best": (hi / entry - 1) if hi == hi else None, "worst": (lo / entry - 1) if lo == lo else None,
-                "exit_price": float(nxt["close"].iloc[0]) if nxt is not None else None,
+                "exit_price": float(nxt["close"].iloc[0]) * adj_f if nxt is not None else None,
+                "adjusted": bool(abs(adj_f - 1) > 0.005),
                 "then": nxt["stance"].iloc[0] if nxt is not None else None,
                 "score": float(e["score"].iloc[0]) if pd.notna(e["score"].iloc[0]) else None,
                 "model": str(e["model_version"].iloc[0]) if "model_version" in e else None,
