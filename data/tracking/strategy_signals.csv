@@ -10282,7 +10282,7 @@ date,strategy,symbol,signal,close,source
 2026-12-18,supertrend_macd,KKHC,EXIT,244.0,live
 2026-12-18,supertrend_macd,KMCDB,EXIT,722.0,live
 2026-12-18,supertrend_macd,LEC,EXIT,221.3,live
-2026-12-18,supertrend_macd,LLBS,EXIT,789.3,live
+2026-12-18,supertrend_macd,LLBS,EXIT,753.51,live
 2026-12-18,supertrend_macd,MABEL,EXIT,459.0,live
 2026-12-18,supertrend_macd,MATRI,EXIT,615.1,live
 2026-12-18,supertrend_macd,MDB,EXIT,516.0,live
@@ -10459,7 +10459,7 @@ date,strategy,symbol,signal,close,source
 2026-12-18,trend_rider,KKHC,EXIT,244.0,live
 2026-12-18,trend_rider,KMCDB,EXIT,722.0,live
 2026-12-18,trend_rider,LEC,EXIT,221.3,live
-2026-12-18,trend_rider,LLBS,EXIT,789.3,live
+2026-12-18,trend_rider,LLBS,EXIT,753.51,live
 2026-12-18,trend_rider,MABEL,EXIT,459.0,live
 2026-12-18,trend_rider,MATRI,EXIT,615.1,live
 2026-12-18,trend_rider,MDB,EXIT,516.0,live
