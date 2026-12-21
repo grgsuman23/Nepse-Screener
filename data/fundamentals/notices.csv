@@ -169,6 +169,7 @@ BNL,agm,2024-12-29,2080-2081,,,2025-01-03,2025-01-10,46th AGM Notice [BNL]
 BNL,dividend,2025-11-26,2081-2082,,,,,Decision to not declare a dividend [BNL]
 BNL,agm,2025-12-17,2081-2082,,,2025-12-26,2026-01-07,Notice: Annual General Meeting of BNL [BNL]
 BNL,dividend,2026-12-11,2082-2083,,,,,Decision not to give the dividend [BNL]
+BNL,agm,2026-12-21,2082-2083,,,2026-12-25,2027-01-11,Annual General Meeting [BNL]
 BNT,agm,2021-12-20,2077-2078,,,2022-01-05,2022-01-12,35th AGM Notice-BNT
 BNT,agm,2022-12-18,2078-2079,60.0,,2023-01-04,2023-01-11,36th AGM Notice
 BNT,agm,2023-01-03,2078-2079,60.0,,2023-01-04,2023-01-11,AGM-Second Notice [BNT]
@@ -182,6 +183,7 @@ BNT,agm,2024-12-29,2080-2081,50.0,,2025-01-03,2025-01-10,38th AGM Notice [BNT]
 BNT,dividend,2025-11-26,2081-2082,,,,,Decision to not declare dividend [BNT]
 BNT,agm,2025-12-17,2081-2082,,,2025-12-26,2026-01-07,Notice: Annual General Meeting of BNT [BNT]
 BNT,dividend,2026-12-11,2082-2083,200.0,,,,Dividend Declaration [BNT]
+BNT,agm,2026-12-21,2082-2083,200.0,,2026-12-25,2027-01-11,Annual General Meeting [BNT]
 BPCL,agm,2021-12-15,2077-2078,10.0,10.0,2021-12-26,2022-01-10,AGM and Book Close-(BPCL)
 BPCL,agm,2022-12-23,2078-2079,7.5,5.0,2023-01-02,2023-01-14,BPCL's Notice for 30th AGM and Book Closure Date [BPCL]
 BPCL,dividend,2022-12-23,2078-2079,7.5,5.0,,,BPCL's Dividend Declaration [BPCL]
@@ -325,6 +327,7 @@ DLBS,agm,2025-02-02,2080-2081,,,2025-03-02,2025-02-22,6th Annual General Meeting
 DLBS,dividend,2026-03-11,2081-2082,,,,,Divedend Declaration of DLBS [DLBS]
 DLBS,agm,2026-04-05,2081-2082,,,2026-04-23,2026-05-05,Annual General Meeting of DLBS Fiscal Year: 2081-2082 [DLBS]
 DLBS,agm,2026-05-06,2081-2082,,,2026-04-23,2026-05-05,7th Annual General Meeting of DLBS complete [DLBS]
+DLBS,dividend,2026-12-20,2082-2083,,,,,No Dividend Declaration of DLBS [DLBS]
 DOLTI,agm,2023-12-29,2079-2080,,,2024-01-08,2024-01-19,AGM Notice [DOLTI]
 DOLTI,agm,2024-12-23,2080-2081,,,2025-01-02,2025-01-13,AGM Notice [DOLTI]
 DOLTI,agm,2025-12-24,2081-2082,,,2026-01-05,2026-01-14,AGM Notice [DOLTI]
@@ -365,6 +368,8 @@ ENL,agm,2025-01-16,2080-2081,,,2025-01-01,2025-01-13,9th AGM Minutes of ENL [ENL
 ENL,dividend,2025-12-14,2081-2082,5.26315,,,,Cash Dividend Declaration [ENL]
 ENL,agm,2025-12-15,2081-2082,5.26315,,2026-01-01,2026-01-12,AGM Declaration [ENL]
 ENL,agm,2025-12-21,2081-2082,5.26315,,2026-01-01,2026-01-12,10th AGM and Book close of ENL [ENL]
+ENL,agm,2026-12-18,2082-2083,,,2026-12-30,2027-01-12,Board Decision regarding 11th AGM [ENL]
+ENL,dividend,2026-12-18,2082-2083,,,,,Non distribution of dividend and declaration of right issue [ENL]
 FMDBL,dividend,2022-12-01,2078-2079,1.0,19.0,,,Dividend Declearation
 FMDBL,agm,2022-12-20,2078-2079,1.0,19.0,2023-01-01,2023-01-14,Book Close & AGM Notice-FMDBL
 FMDBL,dividend,2023-11-29,2079-2080,7.5,7.5,,,FMDBL Dividend Declaration [FMDBL]
@@ -483,6 +488,7 @@ GMFIL,dividend,2024-12-13,2080-2081,,,,,FY 2080.81 financial and dividend relate
 GMFIL,agm,2024-12-22,2080-2081,,,2025-01-03,2025-01-12,23rd AGM and Book close Notice [GMFIL]
 GMFIL,dividend,2025-12-14,2081-2082,,,,,FY 2081.82 Financial and Dividend Related(GMFIL) [GMFIL]
 GMFIL,agm,2025-12-24,2081-2082,,,2026-01-04,2026-01-14,24th AGM and Book Close Notice (GMFIL) [GMFIL]
+GMFIL,dividend,2026-12-18,2082-2083,,,,,FY 2082/2083 Financial & Dividend declaration (GMFIL) [GMFIL]
 GMLI,agm,2025-02-27,2080-2081,,,2025-03-10,2025-03-24,AGM [GMLI]
 GMLI,agm,2025-03-02,2080-2081,,,2025-03-10,2025-03-24,AGM Of GMLI [GMLI]
 GMLI,agm,2025-04-02,2080-2081,,,,,SGM [GMLI]
@@ -500,6 +506,7 @@ GUFL,agm,2022-05-10,2077-2078,,,2022-05-26,2022-06-10,Annual General Notice-(GUF
 GUFL,agm,2024-02-15,2079-2080,,,2024-03-01,2024-03-15,29th AGM Book Close of GUFL [GUFL]
 GUFL,agm,2024-12-23,2080-2081,,,2025-01-03,2025-01-13,AGM and Book Closure Date [GUFL]
 GUFL,agm,2025-12-23,2081-2082,,,2025-12-31,2026-01-13,AGM Notice [GUFL]
+GUFL,agm,2026-12-19,2082-2083,,,2027-01-01,2027-01-10,32nd AGM and Book Closure Notice [GUFL]
 GVL,agm,2023-06-22,2078-2079,,,2023-06-30,2023-07-14,4th AGM meeting after conversion in public limited company [GVL]
 GVL,agm,2023-12-28,2079-2080,,,2024-01-05,2024-01-19,5th AGM of Green Ventures Limited 2079-080 [GVL]
 GVL,agm,2024-12-21,2080-2081,0.5263,10.0,2024-12-29,2025-01-12,6th AGM of Green Ventures Limited [GVL]
@@ -564,6 +571,8 @@ HIDCL,agm,2024-12-17,2080-2081,5.25,,2024-12-27,2025-01-08,Notice of 13th AGM of
 HIDCL,agm,2025-01-15,,,,,,Minutes of 13th AGM of HIDCL [HIDCL]
 HIDCL,dividend,2025-12-12,2081-2082,2.0,1.5,,,Bonus Share and Dividend [HIDCL]
 HIDCL,agm,2025-12-14,2081-2082,2.0,1.5,2025-12-22,2026-01-05,HIDCL AGM Notice [HIDCL]
+HIDCL,agm,2026-12-19,2082-2083,,,2027-01-01,2027-01-12,HIDCL's 15th AGM [HIDCL]
+HIDCL,agm,2026-12-21,2083-2084,,,2027-01-01,2027-01-12,HIDCL's 15th AGM [HIDCL]
 HIMSTAR,agm,2025-12-23,2081-2082,,,2026-01-02,2026-01-13,DEcleration of 7th AGM [HIMSTAR]
 HLBSL,dividend,2023-01-27,2078-2079,0.58,11.0,,,Dividend Information [CLBSL]
 HLBSL,dividend,2023-11-24,2079-2080,,,,,Dividend Information [HLBSL]
@@ -666,6 +675,7 @@ JFL,agm,2022-01-28,2077-2078,0.7895,15.0,2022-02-07,2022-02-19,25th AGM Notice -
 JFL,agm,2023-07-07,2078-2079,,,2023-07-18,2023-07-29,AGM Notice [JFL]
 JFL,agm,2025-12-12,2079-2080,,,2025-12-23,2026-01-03,27th & 28th AGM of Janaki Finance Company Limited [JFL]
 JHAPA,agm,2025-12-09,2081-2082,,,2025-12-19,2026-01-02,7th AGM of JHAPA [JHAPA]
+JHAPA,agm,2026-12-20,2082-2083,,,2027-01-01,2027-01-10,Eighth AGM & Book Close [JHAPA]
 JOSHI,agm,2025-01-07,2080-2081,,,2025-01-16,,9th and 10th AGM Notice [JOSHI]
 JSLBB,dividend,2021-12-06,2077-2078,1.3157,25.0,,,Dividend Declare of 2077-078-(JSLBB)-(JSLBB)
 JSLBB,agm,2021-12-24,2077-2078,1.3157,25.0,2022-01-05,2022-01-14,11th AGM & Book Closer Notice of Janautthan-(JSLBB)-(JSLBB)
@@ -720,6 +730,7 @@ KMCDB,agm,2024-12-22,2080-2081,0.5,9.5,,,Annual General Meeting [KMCDB]
 KMCDB,dividend,2025-12-20,2081-2082,0.5263,10.0,,,Dividend Decleration Of Kalika Laghubitta Bittiya Sanstha Ltd. [KMCDB]
 KMCDB,agm,2025-12-24,2081-2082,0.5263,10.0,,,Book Close & AGM Notice [KMCDB]
 KMCDB,dividend,2026-11-27,2082-2083,,,,,Dividend Declaration [KMCDB]
+KMCDB,agm,2026-12-19,2082-2083,,,2026-12-29,2027-01-09,17th AGM [KMCDB]
 KPCL,agm,2022-12-22,2078-2079,0.7895,15.0,2023-01-01,2023-01-13,15th AGM of Kalika Power Company Ltd. [KPCL]
 KPCL,agm,2023-01-05,2078-2079,0.7895,15.0,2023-01-01,2023-01-13,AGM-Second Notice (KPCL) [KPCL]
 KPCL,agm,2023-12-22,2079-2080,0.5263,10.0,2024-01-03,2024-01-13,Kalika Power Company Limited 16th AGM [KPCL]
@@ -819,11 +830,14 @@ MATRI,agm,2025-03-25,2080-2081,,,2025-04-04,2025-04-15,AGM & Book Close Notice [
 MATRI,agm,2026-06-25,2081-2082,,,2026-07-07,2026-07-16,AGM And Book Close [MATRI]
 MATRI,agm,2026-06-25,2081-2082,,,2026-07-06,2026-07-16,Notice Regarding AGM And Book Close [MATRI]
 MATRI,dividend,2026-06-25,2081-2082,,,,,Non Deceleration Of Dividend [MATRI]
+MATRI,agm,2026-12-21,2082-2083,,,2027-01-01,2027-01-11,Notice regarding Convening of the Annual General Meeting (AGM) and Closure of the Shareholders' Register (Book Closure) [MATRI]
+MATRI,dividend,2026-12-21,2082-2083,,,,,Regarding the Non-Distribution of Dividend in the Annual General Meeting (AGM) [MATRI]
 MBJC,agm,2023-06-12,2078-2079,,,2023-06-21,2023-07-05,Regarding Conduction of 10th & 11th AGM of Company [MBJC]
 MBJC,agm,2023-12-13,2079-2080,,,2024-01-02,2024-01-12,Regarding the decision of the board of directors to conduct the company's 12th AGM [MBJC]
 MBJC,agm,2023-12-21,2079-2080,,,2024-01-02,2024-01-12,Notice Regarding 12th AGM [MBJC]
 MBJC,agm,2025-12-15,2081-2082,,,2025-12-31,2026-01-11,Information regarding Board's decision of conduction of 13th & 14th AGM [MBJC]
 MBJC,agm,2025-12-21,2081-2082,,,2025-12-31,2026-01-11,Notice of 13th & 14th AGM of MBJC [MBJC]
+MBJC,agm,2026-12-21,2082-2083,,,2026-12-29,2027-01-11,Notice of 15th AGM- MBJC [MBJC]
 MBL,dividend,2022-12-16,2078-2079,,,,,Financial Detail and Dividend Declaration
 MBL,agm,2022-12-22,2078-2079,,,2023-01-01,2023-01-13,24th AGM of MBL [MBL]
 MBL,agm,2022-12-23,2078-2079,,,2023-01-01,2023-01-13,AGM Notice publication [MBL]
@@ -893,6 +907,7 @@ MERO,agm,2024-12-22,2080-2081,0.3947,7.5,2025-01-03,2025-01-17,Regarding AGM & B
 MERO,dividend,2025-12-23,2081-2082,0.25,4.75,,,Information Regarding Dividend Declaration [MERO]
 MERO,agm,2025-12-24,2081-2082,0.25,4.75,2026-01-02,2026-01-14,Regarding AGM [MERO]
 MERO,dividend,2026-12-04,2082-2083,,,,,Information regarding Dividend Declaration [MERO]
+MERO,agm,2026-12-18,2082-2083,,,2027-01-04,2027-01-10,14 th AGM Announcement [MERO]
 MFIL,dividend,2021-12-10,2077-2078,6.0,40.0,,,"Proposed Dividend, FY 2077-78-(MFIL)"
 MFIL,agm,2021-12-23,2077-2078,6.0,40.0,2021-12-30,2022-01-13,14th AGM notice and book closure notice-(MFIL)
 MFIL,dividend,2022-12-16,2078-2079,,,,,Dividend Declaration
@@ -923,6 +938,7 @@ MHNL,agm,2023-12-18,2079-2080,,,2023-12-29,2024-01-08,8th AGM News of MHNL [MHNL
 MHNL,agm,2024-12-18,2080-2081,,,2024-12-27,2025-01-08,Regarding notice for AGM [MHNL]
 MHNL,agm,2025-12-21,2081-2082,,,2026-01-02,2026-01-13,10th AGM [MHNL]
 MHNL,agm,2025-12-24,2081-2082,,,2026-01-02,2026-01-14,Change in AGM date [MHNL]
+MHNL,agm,2026-12-21,2082-2083,,,2027-01-01,2027-01-11,Notice Regarding 11th Annual General Meeting Notice [MHNL]
 MKCL,agm,2023-12-19,2080-2081,,,,,AGM of MKCL and Book Close [MKCL]
 MKCL,agm,2024-02-08,2079-2080,,,,,AGM minute [MKCL]
 MKCL,agm,2024-12-17,2080-2081,,,2025-01-03,2025-01-10,Annual General Meeting of MKCL [MKCL]
@@ -1052,6 +1068,7 @@ NBL,dividend,2025-01-15,2080-2081,,,,,Regarding Dividend Declaration of NBL [NBL
 NBL,agm,2025-02-23,2080-2081,,,2025-03-06,2025-03-19,AGM and Book Close Notice [NBL]
 NBL,agm,2025-04-04,2080-2081,,,2025-06-03,,65 AGM Minute of NBL [NBL]
 NBL,dividend,2025-12-19,2081-2082,,,,,Regarding Dividend Declaration [NBL]
+NBL,dividend,2026-12-20,2082-2083,4.7,2.0,,,Dividend Declaration [NBL]
 NESDO,agm,2022-06-24,2077-2078,,,2022-07-07,2022-07-15,Book close and third AGM Notice published in news Paper-(NESDO)
 NESDO,dividend,2023-03-24,2078-2079,23.6842105255,50.0,,,Dividend Declaration [NESDO]
 NESDO,dividend,2023-03-26,2078-2079,23.6842105255,50.0,,,Dividend Declaration of NESDO Sambridha [NESDO]
@@ -1365,6 +1382,7 @@ PPCL,dividend,2022-12-09,2078-2079,7.0,,,,Information of dividend Declaration
 PPCL,agm,2022-12-11,2078-2079,7.0,,2022-12-22,2023-01-02,information of AGM notice and book close date
 PPCL,agm,2024-05-19,2079-2080,,,2024-05-30,2024-06-09,AGM information [PPCL]
 PPCL,agm,2025-01-15,2080-2081,,,2025-01-24,2025-02-24,AGM notice [PPCL]
+PPCL,agm,2026-12-21,2082-2083,,,2027-01-01,2027-01-13,Agm date declaration [PPCL]
 PPL,agm,2024-04-04,2079-2080,,,2024-04-11,2024-04-29,6 & 7 AGM [PPL]
 PPL,agm,2025-01-09,2080-2081,,,,,8th Annual General Meeting of People's Power Limited [PPL]
 PPL,agm,2026-03-23,2081-2082,,,,,9th Annual General Meeting of People's Power Ltd (PPL) [PPL]
@@ -1425,6 +1443,7 @@ RHPL,agm,2024-05-25,2079-2080,,,2024-06-05,2024-06-25,10th & 11th AGM Declaratio
 RHPL,agm,2024-06-18,2079-2080,,,2024-06-05,2024-07-14,Changed the AGM Date and Venue [RHPL]
 RHPL,agm,2024-12-19,2080-2081,,,2024-12-31,2025-01-13,12th AGM of RHPL [RHPL]
 RHPL,agm,2025-12-24,2081-2082,,,2026-01-01,2026-01-14,13th Annual General Meeting [RHPL]
+RHPL,agm,2026-12-21,2082-2083,,,2027-01-01,2027-01-12,14th AGM Date Declaration [RHPL]
 RIDI,agm,2022-06-16,,,,,2022-07-01,Special AGM Notice-(RHPC)
 RIDI,dividend,2022-11-22,2078-2079,2.1,40.0,,,Dividend Declaration
 RIDI,agm,2023-01-20,2078-2079,2.1,40.0,,,Agm Notice - Ridi [RIDI]
@@ -1459,6 +1478,7 @@ RSDC,agm,2025-11-03,2081-2082,8.0,,2025-11-11,2025-11-28,RSDC- 12th AGM Announce
 RSDC,agm,2025-12-14,2081-2082,8.0,,,,RSDC- 12th AGM Miunte [RSDC]
 RSDC,dividend,2026-11-02,2082-2083,9.4,,,,Dividend of RSDC for FY 2082/83 [RSDC]
 RSDC,agm,2026-11-23,2082-2083,9.4,,2026-12-04,2026-12-18,RSDC 13th AGM Announced [RSDC]
+RSDC,agm,2026-12-18,2082-2083,9.4,,2026-12-04,2026-12-18,RSDC AGM Completion [RSDC]
 RSML,dividend,2026-09-14,2082-2083,30.0,,,,Declearation of Cash Dividend [RSML]
 RSML,agm,2026-09-15,2082-2083,30.0,,2026-09-30,2026-10-08,RSML AGM Notice [RSML]
 RURU,agm,2023-12-17,2079-2080,10.5263,,2024-01-02,2024-01-10,- [RURU]
@@ -1482,6 +1502,7 @@ SADBL,agm,2026-09-15,2082-2083,6.5263,4.0,2026-09-24,2026-10-08,SADBL 22nd Annua
 SAGAR,agm,2025-12-19,2081-2082,,,2025-12-29,2026-01-11,AGM Notice and Book Close Notice [SAGAR]
 SAGAR,agm,2025-12-21,2081-2082,,,2025-12-29,2026-01-11,Corrected AGM Notice [SAGAR]
 SAGAR,agm,2026-01-12,2081-2082,,,2025-12-29,2026-01-11,Appointment of Auditor and AGM Conducted [SAGAR]
+SAGAR,agm,2026-12-20,2082-2083,,,,,सागर डिष्टिलरी लिमिटेडको चौंथो वार्षिक साधारण सभा सम्बन्धी सूचना एवं Book Close सम्बन्धी सूचना [SAGAR]
 SAHAS,agm,2024-09-18,2080-2081,0.421,8.0,2024-09-29,2024-10-20,AGM [SAHAS]
 SAHAS,dividend,2024-09-18,2080-2081,0.421,8.0,,,Bonus Share and Right Share [SAHAS]
 SAHAS,dividend,2025-11-10,2081-2082,1.1053,21.0,,,Proposed Dividend and Right Share of Sahas Urja Ltd. [SAHAS]
@@ -1582,6 +1603,7 @@ SHEL,agm,2024-01-24,2079-2080,,,2024-02-01,2024-02-13,14th AGM [SHEL]
 SHEL,agm,2024-12-22,2080-2081,,,2024-12-29,2025-01-13,Annual General Meeting [SHEL]
 SHEL,dividend,2025-11-05,2081-2082,,5.0,,,Dividend [SHEL]
 SHEL,agm,2025-12-14,2081-2082,,5.0,2025-12-22,2026-01-05,16th AGM [SHEL]
+SHEL,dividend,2026-12-21,2082-2083,0.25,5.0,,,Bonus [SHEL]
 SHINE,dividend,2021-12-16,2077-2078,0.57,10.93,,,Auditor Appointment & Bonus Share -(SHINE)
 SHINE,dividend,2022-11-24,2078-2079,0.7,13.3,,,Bonus Share and Cash Dividend Shine
 SHINE,agm,2022-12-18,2078-2079,0.7,13.3,2022-12-27,2023-01-09,Book Closure Notice for AGM
@@ -1796,6 +1818,7 @@ SPHL,agm,2023-12-13,2079-2080,,,2023-12-25,2024-01-06,Letter [SPHL]
 SPHL,agm,2023-12-14,2079-2080,,,2023-12-25,2024-01-06,सातौं वार्षिक साधारण सभा [SPHL]
 SPHL,agm,2025-06-13,2080-2081,,,2025-06-23,2025-07-05,८ औं वार्षिक साधारण सभा [SPHL]
 SPHL,agm,2025-12-18,2081-2082,,,2025-12-27,2026-01-09,9th AGM [SPHL]
+SPHL,agm,2026-12-20,2082-2083,,,2026-12-28,2027-01-11,10th AGM [SPHL]
 SPIL,agm,2022-01-13,2077-2078,0.75,14.25,2022-01-19,2022-02-04,AGM Notice-(PIC)
 SPIL,dividend,2022-01-13,2077-2078,0.75,14.25,,,Bonus Share Declaration-(PIC)
 SPIL,dividend,2022-11-16,2078-2079,10.0,5.0,,,Dividend declaration of PIC
@@ -1861,6 +1884,8 @@ SWMF,dividend,2025-12-19,2081-2082,,,,,No Dividend for FY 081/82 [SWMF]
 SWMF,agm,2025-12-24,2081-2082,,,2026-01-02,2026-01-14,14th AGM Notice [SWMF]
 SWMF,dividend,2026-12-07,2082-2083,0.25,4.75,,,Dividend Declaration [SWMF]
 SYPNL,agm,2025-12-23,2081-2082,,,2026-01-02,2026-01-14,AGM [SYPNL]
+SYPNL,agm,2026-12-20,2082-2083,0.422,8.0,,,"AGM call, bonus,dividend,book closure [SYPNL]"
+SYPNL,dividend,2026-12-20,2082-2083,0.422,8.0,,,"dividend, bonus share [SYPNL]"
 TAMOR,agm,2023-12-18,2079-2080,,,2023-12-28,2024-01-11,Notice of AGM [TAMOR]
 TAMOR,agm,2024-12-05,2080-2081,,,2024-12-26,2025-01-07,"AGM, Book Close & Other Notice [TAMOR]"
 TAMOR,agm,2025-09-15,2081-2082,,,2025-09-26,2025-10-15,AGM Call & Book Close Notice [TAMOR]
@@ -1949,6 +1974,9 @@ UNHPL,agm,2024-01-14,2079-2080,,,2024-02-01,2024-01-14,17 AGM of UNHPL [UNHPL]
 UNHPL,agm,2024-12-20,2080-2081,,,2025-01-01,2025-01-10,AGM date time venue fixture and other [UNHPL]
 UNHPL,agm,2025-12-14,2081-2082,,,2025-12-24,2026-01-05,Calling 19th AGM [UNHPL]
 UNHPL,agm,2026-04-03,2082-2083,,,2026-04-09,2026-04-19,Special General Meeting [UNHPL]
+UNHPL,agm,2026-12-18,2082-2083,,4.5,2026-12-29,2027-01-10,regarding 20th AGM notice [UNHPL]
+UNHPL,dividend,2026-12-18,2082-2083,,4.5,,,Regarding share dividend [UNHPL]
+UNHPL,agm,2026-12-20,2082-2083,,4.5,2026-12-29,2027-01-10,Notice Regarding 20th AGM (FY 2082-83) [UNHPL]
 UNL,agm,2022-11-14,2078-2079,1215.0,,2022-11-20,2022-12-06,AGM Notice 78/79 (UNL)
 UNL,dividend,2025-09-23,,,,,,Dividend Declaration UNL NPR 1842/- per equity share [UNL]
 UNL,agm,2025-10-17,2081-2082,,,2025-10-28,2025-11-11,"Intimation on the date, venue and agenda of 32nd AGM. [UNL]"
