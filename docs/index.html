@@ -1153,9 +1153,9 @@ function exitPlanHTML(r){
   const x=r.exit_plan; if(!x) return '';
   const pct=v=>isNum(v)&&isNum(r.close)?fmt.sp(v/r.close-1):'';
   const months=x.sessions>=100?'about 6 months':x.sessions>=55?'about 3 months':'about 6 weeks';
-  const evid={strong:'Tested on 2023–26 strong buys: 70% made money, average +6.4%, worst −17%.',
-              dip:'Tested on 2023–26 recovery buys: 49% made money, average +1.6%. A short trade.',
-              trend:'Tested on 2023–26 trend buys: 39% made money but winners averaged +20%, so let them run.'}[x.type]||'';
+  const evid={strong:'Tested on 2023–26 strong buys: 71% made money, average +6.0%, worst −17%. The most reliable buy call.',
+              dip:'Tested on 2023–26 recovery buys: 45% made money, average +1.1%. A short trade with a small edge.',
+              trend:'Tested on 2023–26 trend buys: 39% made money. They paid in the 2024 rally (57%, average +12%) but lost on average in 2023, 2025 and 2026, so treat this as a weaker call than Strong buy and keep the stop.'}[x.type]||'';
   return `<div class="panel mt" style="border-left:4px solid var(--blue)"><h2>Exit plan if you buy at ${fmt.n(r.close)}</h2>
     <div class="kv" style="grid-template-columns:repeat(3,1fr)">
       <div><span>Stop-loss: sell if it closes below</span><b class="down">${fmt.n(x.stop)} <span style="font-weight:400">(${pct(x.stop)})</span></b></div>

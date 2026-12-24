@@ -144,6 +144,12 @@ scoring:
     neutral_score_buys: true
     cap_score_buys_outside_bear: true # neutral / bull score-based buys are BUY, never STRONG BUY
     score_buy_size: 1.0               # size cap for those buys; 0.5 tested: 2023-26 return 11.8% -> 8.8%, worst fall -22% -> -16%
+    # No score-based buys in the most volatile third of liquid stocks (60-day volatility).
+    # New buy calls with their exit plans, after costs, before -> after:
+    #   2020-22 49% +19.3% -> 52% +22.5% | 2023-24 46% +5.9% -> 48% +6.2% | 2025-26 35% -2.3% -> 38% -1.3%
+    # Same direction at cut-offs of 20, 33, 40 and 50%. Composite model 2023-26: 12.0% -> 12.4% a year,
+    # worst fall -23% -> -20%; core_satellite 9.9% -> 8.9%. null switches it off.
+    score_buy_max_vol_pct: 0.667
     value_dip_size_bear: 0.5          # fraction of a normal position
     value_dip_size_recovery: 0.5
     accumulate_enabled: true
@@ -191,7 +197,7 @@ tracking:
   horizons: [5, 20, 60]              # trading days after a call to evaluate it
   round_trip_cost: 0.009             # commission x2 + SEBON + DP: a buy call 'made money' only above this
   simulated_history_days: 750        # build a simulated track record over this window
-  model_version: "2.0"   # 19 Nov 2026: value-dip buy rule, weights B, point-in-time fundamentals
+  model_version: "2.1"   # 24 Dec 2026: volatility cap on score-based buys. 2.0 = 19 Nov 2026: value-dip buy rule, weights B, point-in-time fundamentals
   # Your portfolio's own action log reveals what you hold. Keep this false
   # unless the GitHub repository is PRIVATE. (Model calls for every stock —
   # including the ones you hold — are always tracked.)

@@ -74,3 +74,17 @@ def test_sizing_and_accumulate():
     w, s = frames(regime=1, score=80)
     res = stance_policy(w, s, CFG, "combined")
     assert res["size"].iloc[0, 0] == 1.0 and res["stop"].iloc[0, 0] == 3.0 and res["accumulate"].iloc[0, 0] == 0
+
+
+def test_volatility_cap():
+    import numpy as np
+    import pandas as pd
+
+    from screener.scoring import volatility_rank
+    rng = np.random.default_rng(0)
+    r = pd.DataFrame({k: rng.normal(0, s, 90) for k, s in (("CALM", .005), ("MID", .02), ("WILD", .06))})
+    c = 100 * (1 + r).cumprod()
+    liq = pd.DataFrame(True, index=c.index, columns=c.columns)
+    v = volatility_rank(c, liq).iloc[-1]
+    cap = CFG["scoring"]["regime_policy"]["score_buy_max_vol_pct"]
+    assert v["WILD"] > cap >= v["MID"] > v["CALM"]

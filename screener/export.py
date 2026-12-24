@@ -16,7 +16,7 @@ from .utils import log, safe, write_json
 
 SCREENER_FIELDS = [
     "open", "high", "low", "close", "chg_pct", "volume", "turnover", "turnover_sma_20", "vol_ratio", "rsi_14", "rsi_2", "macd",
-    "macd_signal", "macd_hist", "adx_14", "plus_di", "minus_di", "st_dir", "st_line", "atr_14", "atr_pct",
+    "macd_signal", "macd_hist", "adx_14", "plus_di", "minus_di", "st_dir", "st_line", "atr_14", "atr_pct", "vol_pct",
     "dist_sma200", "dist_ema50", "sma200_slope", "ret_1w", "ret_1m", "ret_3m", "ret_6m", "ret_12m", "rs_rating",
     "pct_from_52w_high", "pct_from_52w_low", "high_52w_t", "low_52w_t", "sma_20", "sma_50", "sma_200", "ema_20",
     "ema_50", "bb_pctb", "bb_width", "mfi_14", "stoch_k", "volatility_20", "sector_rs_rank", "liquid",

@@ -98,6 +98,12 @@ def effective_regime(w: dict[str, pd.DataFrame], use_sector: bool) -> pd.DataFra
     return pd.DataFrame(out, index=mkt.index, columns=mkt.columns)
 
 
+def volatility_rank(close: pd.DataFrame, liquid: pd.DataFrame) -> pd.DataFrame:
+    """60-session volatility of daily returns, ranked 0-1 among liquid stocks (1 = wildest)."""
+    v = close.pct_change(fill_method=None).rolling(60, min_periods=40).std()
+    return v.where(liquid).rank(axis=1, pct=True)
+
+
 def stance_policy(w: dict[str, pd.DataFrame], score: pd.DataFrame, cfg: dict, mode: str | None = None) -> dict:
     """Stance under a regime policy. Returns code, adjusted score, leader flag,
     effective regime, suggested position size, stop multiple and accumulate flag."""
@@ -181,6 +187,12 @@ def stance_policy(w: dict[str, pd.DataFrame], score: pd.DataFrame, cfg: dict, mo
             if rp.get("cap_score_buys_outside_bear", True):
                 code[(code == 2) & calm] = 1
             size = size.where(~((code >= 1) & calm), np.minimum(size, rp.get("score_buy_size", 1.0)))
+            # Volatility cap (24 Dec 2026): no score-based buys in the most volatile
+            # third of liquid stocks. Value dips are exempt (volatile ones did fine).
+            cap = rp.get("score_buy_max_vol_pct")
+            if cap:
+                w["vol_pct"] = volatility_rank(close, liquid)
+                code[(code > 0) & (w["vol_pct"] > cap)] = 0
             code[dip & bear] = 2
             code[dip & recov] = 1
             acc = dip & (bear | recov)
@@ -279,6 +291,10 @@ def regime_reasons(row: dict, cfg: dict) -> list[str]:
             out.append(f"Bear market: buy allowed because it is a sector-leading stock (RS {g('rs_rating') or 0:.0f})")
         elif (code or 0) == 0 and not g("accumulate"):
             out.append("Bear market: new buys are limited to sector leaders")
+    cap, vp = rp.get("score_buy_max_vol_pct"), g("vol_pct")
+    if cap and vp is not None and vp > cap and (code or 0) == 0 and (adj or 0) >= 62:
+        out.append(f"High score, but more volatile than {vp:.0%} of liquid stocks: score-based buys are not given "
+                   "in the wildest third, where they lost money most often")
     if g("accumulate"):
         out.append(f"ACCUMULATE: cheap vs sector peers with solid ROE and price stabilising — build gradually "
                    f"(about {(g('pos_size') or 0.25):.0%} of a normal position)")
