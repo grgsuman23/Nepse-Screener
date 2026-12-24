@@ -11594,7 +11594,7 @@ date,strategy,symbol,signal,close,source
 2026-12-23,breakout_volume,JFL,EXIT,206.5,live
 2026-12-23,breakout_volume,MHL,EXIT,477.0,live
 2026-12-23,breakout_volume,MLBS,EXIT,847.1,live
-2026-12-23,breakout_volume,NGPL,EXIT,384.0,live
+2026-12-23,breakout_volume,NGPL,EXIT,366.59,live
 2026-12-23,breakout_volume,NIL,EXIT,499.0,live
 2026-12-23,breakout_volume,NUBL,EXIT,543.0,live
 2026-12-23,breakout_volume,PURE,EXIT,620.3,live
@@ -11693,7 +11693,7 @@ date,strategy,symbol,signal,close,source
 2026-12-23,pullback_uptrend,MDB,EXIT,518.9,live
 2026-12-23,pullback_uptrend,MEN,EXIT,573.0,live
 2026-12-23,pullback_uptrend,MHNL,EXIT,272.0,live
-2026-12-23,pullback_uptrend,MLBBL,EXIT,916.9,live
+2026-12-23,pullback_uptrend,MLBBL,EXIT,837.35,live
 2026-12-23,pullback_uptrend,MNBBL,EXIT,330.5,live
 2026-12-23,pullback_uptrend,NABIL,EXIT,555.0,live
 2026-12-23,pullback_uptrend,NBL,EXIT,313.2,live
@@ -11833,7 +11833,7 @@ date,strategy,symbol,signal,close,source
 2026-12-23,supertrend_macd,MHL,EXIT,477.0,live
 2026-12-23,supertrend_macd,MKCL,EXIT,509.9,live
 2026-12-23,supertrend_macd,MKHL,EXIT,468.0,live
-2026-12-23,supertrend_macd,MLBBL,EXIT,916.9,live
+2026-12-23,supertrend_macd,MLBBL,EXIT,837.35,live
 2026-12-23,supertrend_macd,MLBL,EXIT,343.0,live
 2026-12-23,supertrend_macd,MLBS,EXIT,847.1,live
 2026-12-23,supertrend_macd,MLBSL,EXIT,990.0,live
@@ -11844,7 +11844,7 @@ date,strategy,symbol,signal,close,source
 2026-12-23,supertrend_macd,NABBC,EXIT,533.0,live
 2026-12-23,supertrend_macd,NADEP,EXIT,576.0,live
 2026-12-23,supertrend_macd,NESDO,EXIT,1190.0,live
-2026-12-23,supertrend_macd,NGPL,EXIT,384.0,live
+2026-12-23,supertrend_macd,NGPL,EXIT,366.59,live
 2026-12-23,supertrend_macd,NHPC,EXIT,239.8,live
 2026-12-23,supertrend_macd,NICA,EXIT,250.5,live
 2026-12-23,supertrend_macd,NICL,EXIT,398.0,live
@@ -12025,7 +12025,7 @@ date,strategy,symbol,signal,close,source
 2026-12-23,trend_rider,MHL,EXIT,477.0,live
 2026-12-23,trend_rider,MKCL,EXIT,509.9,live
 2026-12-23,trend_rider,MKHL,EXIT,468.0,live
-2026-12-23,trend_rider,MLBBL,EXIT,916.9,live
+2026-12-23,trend_rider,MLBBL,EXIT,837.35,live
 2026-12-23,trend_rider,MLBL,EXIT,343.0,live
 2026-12-23,trend_rider,MLBS,EXIT,847.1,live
 2026-12-23,trend_rider,MLBSL,EXIT,990.0,live
@@ -12036,7 +12036,7 @@ date,strategy,symbol,signal,close,source
 2026-12-23,trend_rider,NABBC,EXIT,533.0,live
 2026-12-23,trend_rider,NADEP,EXIT,576.0,live
 2026-12-23,trend_rider,NESDO,EXIT,1190.0,live
-2026-12-23,trend_rider,NGPL,EXIT,384.0,live
+2026-12-23,trend_rider,NGPL,EXIT,366.59,live
 2026-12-23,trend_rider,NHPC,EXIT,239.8,live
 2026-12-23,trend_rider,NICA,EXIT,250.5,live
 2026-12-23,trend_rider,NICL,EXIT,398.0,live
