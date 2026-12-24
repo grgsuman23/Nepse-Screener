@@ -11621,6 +11621,7 @@ date,strategy,symbol,signal,close,source
 2026-12-23,core_satellite,SLBBL,PICK,820.0,live
 2026-12-23,core_satellite,STC,PICK,5800.0,live
 2026-12-23,core_satellite,TPC,PICK,374.0,live
+2026-12-23,core_satellite,USHEC,PICK,532.0,live
 2026-12-23,model_leaders,GBIME,PICK,297.0,live
 2026-12-23,model_leaders,HURJA,PICK,270.5,live
 2026-12-23,model_leaders,MANDU,PICK,830.0,live
@@ -11632,6 +11633,7 @@ date,strategy,symbol,signal,close,source
 2026-12-23,model_leaders,STC,PICK,5800.0,live
 2026-12-23,model_leaders,USHEC,PICK,532.0,live
 2026-12-23,model_score,BNT,PICK,12210.0,live
+2026-12-23,model_score,GBIME,PICK,297.0,live
 2026-12-23,model_score,JBBL,PICK,351.5,live
 2026-12-23,model_score,LBBL,PICK,526.9,live
 2026-12-23,model_score,MHNL,PICK,272.0,live
@@ -11641,6 +11643,7 @@ date,strategy,symbol,signal,close,source
 2026-12-23,model_score,SANIMA,PICK,411.5,live
 2026-12-23,model_score,STC,PICK,5800.0,live
 2026-12-23,model_score,TPC,PICK,374.0,live
+2026-12-23,model_score,USHEC,PICK,532.0,live
 2026-12-23,model_sizing,BNT,PICK,12210.0,live
 2026-12-23,model_sizing,JBBL,PICK,351.5,live
 2026-12-23,model_sizing,LBBL,PICK,526.9,live
