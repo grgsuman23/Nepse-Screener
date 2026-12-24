@@ -191,8 +191,34 @@ class NepseApi:
 
     def floorsheet(self) -> pd.DataFrame:
         """Every trade of the latest trading day (NEPSE serves no older days)."""
-        data = self.n.getFloorSheet()
-        return normalize_floorsheet(data or [])
+        import time
+        base = f"{self.n.api_end_points['floor_sheet']}?&size=500&sort=contractId,desc"
+
+        def page(k: int, tries: int = 6) -> dict:
+            # NEPSE now and then answers a page with 404, 401 or an empty list; ask again
+            last = None
+            for t in range(tries):
+                try:
+                    r = self.n.requestPOSTAPI(url=base + (f"&page={k}" if k else ""),
+                                              payload_generator=self.n.getPOSTPayloadIDForFloorSheet)
+                    fs = r.get("floorsheets") if isinstance(r, dict) else None
+                    if fs and fs.get("content"):
+                        return fs
+                    last = "empty page"
+                except Exception as e:  # noqa: BLE001
+                    last = repr(e)
+                time.sleep(2 + 3 * t)
+            raise RuntimeError(f"floorsheet page {k}: {last}")
+
+        first = page(0)
+        rows = list(first["content"])
+        for k in range(1, int(first.get("totalPages") or 1)):
+            rows += page(k)["content"]
+        want = int(first.get("totalElements") or len(rows))
+        rows = list({r.get("contractId", i): r for i, r in enumerate(rows)}.values())
+        if len(rows) < 0.98 * want:   # never store a partial day
+            raise RuntimeError(f"floorsheet incomplete: {len(rows)} of {want} trades")
+        return normalize_floorsheet(rows)
 
     def index_history(self) -> pd.DataFrame:
         """NEPSE index daily graph -> DataFrame[date, close]."""
