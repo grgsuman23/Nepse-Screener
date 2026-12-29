@@ -128,6 +128,12 @@ def cmd_intraday(cfg, paths, args):
         log.warning("NEPSE live feed unavailable — skipping intraday update")
         return
     is_open = pl.nepse.market_open()
+    # After the close, also save the floorsheet: NEPSE clears it around midnight and
+    # the daily run sometimes arrives later than that.
+    if is_open is False and now.hour >= 15:
+        fs, _ = store.read_floorsheet(paths, 3)
+        if fs.empty or today.strftime("%Y-%m-%d") not in set(fs["date"]):
+            pl.update_floorsheet()
     meta = read_json(paths.out / "meta.json", {}) or {}
     last_live = meta.get("live") or {}
     if is_open is False and not args.force and last_live.get("date") == today.strftime("%Y-%m-%d") and last_live.get("final"):
