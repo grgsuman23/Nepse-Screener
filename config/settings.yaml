@@ -177,6 +177,14 @@ backtest:
   #   current_backfill-> apply today's EPS/BVPS to the past (optimistic, flagged)
   #   auto            -> reports when data/fundamentals/reports.csv exists, else as before
   fundamentals_mode: auto
+  # eps_basis (30 Dec 2026):
+  #   seasonal   -> latest quarter annualised, but hydropower by its real season: Q1 (monsoon)
+  #                 is about 62% of its year, not 25%. Calls and model returns unchanged
+  #                 (model 2023-26, average of 8 start dates: 10.0% -> 9.8% a year).
+  #   annualised -> before: quarter x 4, which made hydropower look ~2.5x too cheap every winter
+  #   ttm        -> last four quarters, all sectors (slower to react: model 5.2% a year)
+  #   ttm_hydro  -> last four quarters for hydropower only (7.4%)
+  eps_basis: seasonal
   risk_free_rate: 0.05
   start: "2020-01-01"
   end: null
@@ -197,7 +205,7 @@ tracking:
   horizons: [5, 20, 60]              # trading days after a call to evaluate it
   round_trip_cost: 0.009             # commission x2 + SEBON + DP: a buy call 'made money' only above this
   simulated_history_days: 750        # build a simulated track record over this window
-  model_version: "2.1"   # 24 Dec 2026: volatility cap on score-based buys. 2.0 = 19 Nov 2026: value-dip buy rule, weights B, point-in-time fundamentals
+  model_version: "2.2"   # 30 Dec 2026: hydropower EPS by season. 2.1 = 24 Dec 2026: volatility cap on score-based buys. 2.0 = 19 Nov 2026: value-dip buy rule, weights B, point-in-time fundamentals
   # Your portfolio's own action log reveals what you hold. Keep this false
   # unless the GitHub repository is PRIVATE. (Model calls for every stock —
   # including the ones you hold — are always tracked.)

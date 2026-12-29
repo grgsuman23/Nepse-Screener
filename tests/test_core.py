@@ -214,3 +214,21 @@ def test_point_in_time_reports():
     assert e[pd.Timestamp("2025-11-07")] == 25.0
     assert e[pd.Timestamp("2026-02-02")] == 20.0
     assert e[pd.Timestamp("2026-06-01")] == 20.0             # late annual for an older year doesn't override
+
+
+def test_trailing_eps_removes_hydro_season():
+    import pandas as pd
+
+    from screener.fundamentals import reports_wide
+    def f(y, q, eps, sub, profit=None):
+        return dict(symbol="HYD", fy_start=f"{y}-07-17", quarter=q, eps=eps, bvps=100.0, paid_up=1e8,
+                    profit=eps * q / 4 * 1e6 if profit is None and q < 4 else (profit or eps * 1e6), submitted=sub)
+    r = pd.DataFrame([f(2024, 1, 24.0, "2024-11-01"), f(2024, 5, 10.0, "2025-10-01"), f(2025, 1, 32.0, "2025-11-03")])
+    d = pd.bdate_range("2024-10-20", "2025-12-31")
+    e = reports_wide(["HYD"], d, r, hydro={"HYD"}, basis="ttm")["eps"]["HYD"]
+    assert abs(e[pd.Timestamp("2024-11-05")] - 6 / 0.62) < 1e-6      # no last year: seasonal share
+    assert e[pd.Timestamp("2025-10-03")] == 10.0
+    assert abs(e[pd.Timestamp("2025-11-05")] - (8 + 10 - 6)) < 1e-6   # this Q1 + last year - last Q1
+    assert reports_wide(["HYD"], d, r, basis="annualised")["eps"]["HYD"].iloc[-1] == 32.0
+    assert abs(reports_wide(["HYD"], d, r, hydro={"HYD"})["eps"]["HYD"].iloc[-1] - 8 / 0.62) < 1e-6
+    assert reports_wide(["HYD"], d, r)["eps"]["HYD"].iloc[-1] == 32.0   # other sectors unchanged

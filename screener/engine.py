@@ -155,10 +155,17 @@ def build(cfg: dict, paths: Paths, prices: dict[str, pd.DataFrame] | None = None
     if len(fund_latest) == 0 and (snaps is None or snaps.empty):
         warnings.append("No fundamentals yet — run `python run.py fundamentals`. Value/quality factors are skipped.")
     else:
-        base = fmod.wide_base_fields(symbols, calendar, fund_latest, snaps, mode, reports)
+        base = fmod.wide_base_fields(symbols, calendar, fund_latest, snaps, mode, reports,
+                                     hydro={s for s in symbols if sector_of.get(s) == "Hydro Power"},
+                                     basis=cfg.get("backtest", {}).get("eps_basis", "seasonal"))
         ff = fmod.derive(w["close"], base, cfg.get("market", {}).get("face_value", 100))
         w.update(ff)
         w.update(fmod.sector_relative(ff, sector_of))
+        w["profit_growth"] = fmod.profit_growth_wide(symbols, calendar, reports)
+        _liq = w["liquid"].fillna(0).astype(bool)
+        w["roe_rank"] = w["roe"].where(_liq).rank(axis=1, pct=True) * 100
+        _v = w["close"].pct_change(fill_method=None).rolling(60, min_periods=40).std()
+        w["calm_rank"] = (-_v).where(_liq).rank(axis=1, pct=True) * 100      # 100 = steadiest price
         if mode == "current_backfill":
             warnings.append("Backtests apply today's fundamentals to past dates (look-ahead bias) until 1 year of weekly snapshots exists.")
         elif mode == "reports":

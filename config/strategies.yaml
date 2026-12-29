@@ -224,3 +224,38 @@ strategies:
       - label: Satellite
         use: model_score
         weight: 0.4
+
+  # ---- methods of well-known investors, tested 30 Dec 2026 -------------------
+  - id: low_pe
+    name: Low P/E, profitable (David Dreman)
+    type: rotation
+    description: >
+      Dreman's contrarian method: each quarter hold the 10 liquid, profitable
+      stocks (ROE above 6%) with the lowest price-to-earnings ratio, whatever the
+      market mood. In 2023-26 it earned 8-10% a year
+      after correcting hydropower earnings for the season, with a 23% worst
+      fall; not clearly better than the composite model, and it usually holds
+      mostly banks. Company figures start in late 2022, so earlier years
+      mean nothing here.
+    rebalance: quarterly
+    filter: "liquid == 1 and eps > 0 and roe > 0.06"
+    rank_by: earnings_yield
+    top_n: 10
+
+  - id: quality_fair
+    name: Quality at a fair price (Buffett-style)
+    type: rotation
+    description: >
+      Each quarter hold the 10 stocks with the best mix of high return on equity
+      and a steady share price, from companies with ROE above 12%, profit higher
+      than the same quarters last year, and a P/E that is not among the most
+      expensive of their sector.
+      The steadiest of 23 well-known methods tested on NEPSE: in 2023-26 it earned
+      about the same as the composite model (near 10% a year), but 58% of its
+      sales made money against 41%, and its worst fall was 15% against 20%.
+      Best with 8 to 15 stocks and quarterly review; monthly changes did worse.
+      Company figures start in late 2022, so earlier years mean nothing here.
+    rebalance: quarterly
+    filter: "liquid == 1 and roe > 0.12 and pe_pct_sector > 0.4 and profit_growth > 0"
+    rank_by: "roe_rank + calm_rank"
+    top_n: 10

@@ -33,7 +33,7 @@ def _prep(df: pd.DataFrame) -> pd.DataFrame:
 
 def wide_base_fields(
     symbols: list[str], dates: pd.DatetimeIndex, latest: pd.DataFrame, snapshots: pd.DataFrame, mode: str,
-    reports: pd.DataFrame | None = None,
+    reports: pd.DataFrame | None = None, hydro: set | None = None, basis: str = "seasonal",
 ) -> dict[str, pd.DataFrame]:
     """Return {field: wide DataFrame(dates x symbols)} of raw fundamentals."""
     out = {f: pd.DataFrame(np.nan, index=dates, columns=symbols) for f in BASE_FIELDS}
@@ -41,7 +41,7 @@ def wide_base_fields(
         # EPS / net worth from NEPSE filings (point in time); everything else only
         # from the dates the screener actually recorded it (weekly snapshots).
         sn = snapshots_wide(symbols, dates, snapshots)
-        rp = reports_wide(symbols, dates, reports)
+        rp = reports_wide(symbols, dates, reports, hydro=hydro, basis=basis)
         for f in BASE_FIELDS:
             out[f] = sn[f]
         out["eps"] = rp["eps"].fillna(sn["eps"])
@@ -62,8 +62,42 @@ def wide_base_fields(
     return out
 
 
+# Share of a hydropower company's full-year profit earned by the end of Q1, Q2, Q3
+# (median of NEPSE filings): Q1 is the monsoon, so "Q1 x 4" overstates it ~2.5 times.
+HYDRO_SHARE = {1: 0.62, 2: 0.83, 3: 0.88}
+
+
+def trailing_eps(cur, known: dict, hydro: bool = False) -> float:
+    """Earnings per share of the last four quarters, from the filings known so far.
+
+    `cur` is the latest filing (its EPS is annualised: YTD x 4 / quarter) and
+    `known` maps (fiscal year, quarter) to the latest filing for that period.
+    TTM = this year so far + last full year - the same quarters of last year,
+    with last year's EPS restated for shares issued since. Without last year's
+    filings, hydropower is scaled by its seasonal share; others stay annualised."""
+    q, y = int(cur.quarter), cur.fy_start.year
+    if q >= 4 or not cur.eps == cur.eps:
+        return cur.eps
+
+    def so_far(x):
+        # losses are often filed as the year-to-date figure, not annualised
+        sh = x.paid_up / 100 if x.paid_up == x.paid_up and x.paid_up > 0 else None
+        if x.eps < 0 and sh and x.profit == x.profit and x.profit < 0 and abs(x.eps / (x.profit / sh) - 1) < 0.25:
+            return x.eps
+        return x.eps * q / 4
+    ytd = so_far(cur)
+    full, same = known.get((y - 1, 5)) or known.get((y - 1, 4)), known.get((y - 1, q))
+    if full is not None and same is not None and full.eps == full.eps and same.eps == same.eps:
+        def restate(x):
+            r = x.paid_up / cur.paid_up if cur.paid_up and cur.paid_up > 0 and x.paid_up == x.paid_up else 1.0
+            return x.eps * (r if 0.3 <= r <= 1 else 1.0)
+        k = restate(same) / same.eps if same.eps else 1.0
+        return ytd + restate(full) - so_far(same) * k
+    return ytd / HYDRO_SHARE[q] if hydro and cur.eps > 0 else cur.eps
+
+
 def reports_wide(symbols: list[str], dates: pd.DatetimeIndex, reports: pd.DataFrame,
-                 max_age_days: int = 450) -> dict[str, pd.DataFrame]:
+                 max_age_days: int = 450, hydro: set | None = None, basis: str = "seasonal") -> dict[str, pd.DataFrame]:
     """Point-in-time EPS and net worth per share from NEPSE filings.
 
     On each date a company's figures are those of its most recent fiscal period
@@ -78,7 +112,10 @@ def reports_wide(symbols: list[str], dates: pd.DatetimeIndex, reports: pd.DataFr
     r = reports.copy()
     r["submitted"] = pd.to_datetime(r["submitted"], errors="coerce")
     r["fy_start"] = pd.to_datetime(r["fy_start"], errors="coerce")
-    for c in ("eps", "bvps", "quarter"):
+    for c in ("paid_up", "profit"):
+        if c not in r:
+            r[c] = np.nan
+    for c in ("eps", "bvps", "quarter", "paid_up", "profit"):
         r[c] = pd.to_numeric(r[c], errors="coerce")
     r = r.dropna(subset=["submitted", "fy_start", "quarter"])
     r = r[(r["eps"].abs() < 2000) | r["eps"].isna()]
@@ -92,11 +129,20 @@ def reports_wide(symbols: list[str], dates: pd.DatetimeIndex, reports: pd.DataFr
         if j is None:
             continue
         g = g.sort_values(["submitted", "period"])
-        best, events = None, []
+        best, events, known = None, [], {}
         for row in g.itertuples(index=False):
+            if row.eps == row.eps:
+                known[(row.fy_start.year, int(row.quarter))] = row
             if best is None or row.period >= best.period:
                 best = row
-            events.append((row.submitted, best.eps, best.bvps))
+            hyd = sym in (hydro or ())
+            if basis == "ttm" or (basis == "ttm_hydro" and hyd):
+                e = trailing_eps(best, known, hyd)
+            elif basis == "seasonal" and hyd:      # hydropower: year to date / its usual share of the year
+                e = trailing_eps(best, {}, True)
+            else:
+                e = best.eps
+            events.append((row.submitted, e, best.bvps))
         for k, (sub, eps, bv) in enumerate(events):
             i0 = dates.searchsorted(sub, side="right")           # usable from the next session
             i1 = dates.searchsorted(events[k + 1][0], side="right") if k + 1 < len(events) else len(dates)
@@ -108,6 +154,37 @@ def reports_wide(symbols: list[str], dates: pd.DatetimeIndex, reports: pd.DataFr
     out["eps"] = pd.DataFrame(E, index=dates, columns=symbols)
     out["bvps"] = pd.DataFrame(B, index=dates, columns=symbols)
     return out
+
+
+def profit_growth_wide(symbols: list[str], dates: pd.DatetimeIndex, reports: pd.DataFrame,
+                       max_age_days: int = 200) -> pd.DataFrame:
+    """Profit so far this fiscal year against the same quarters of last year (0.2 = +20%),
+    point in time. Comparing like quarters removes any season."""
+    E = np.full((len(dates), len(symbols)), np.nan)
+    col = {s_: j for j, s_ in enumerate(symbols)}
+    if reports is None or reports.empty:
+        return pd.DataFrame(E, index=dates, columns=symbols)
+    r = reports.copy()
+    for c in ("submitted", "fy_start"):
+        r[c] = pd.to_datetime(r[c], errors="coerce")
+    r = r.dropna(subset=["submitted", "fy_start", "quarter", "profit"]).sort_values("submitted")
+    for sym, g in r.groupby("symbol"):
+        j = col.get(sym)
+        if j is None:
+            continue
+        known, best = {}, -1
+        for x in g.itertuples(index=False):
+            y, q = x.fy_start.year, int(x.quarter)
+            known[(y, q)] = x.profit
+            period, prev = y * 10 + q, known.get((y - 1, q))
+            if period < best or not prev:
+                continue
+            best = period
+            i0 = dates.searchsorted(x.submitted, side="right")
+            i1 = dates.searchsorted(x.submitted + pd.Timedelta(days=max_age_days), side="right")
+            E[i0:, j] = np.nan
+            E[i0:i1, j] = np.clip((x.profit - prev) / abs(prev), -2, 3)
+    return pd.DataFrame(E, index=dates, columns=symbols)
 
 
 def snapshots_wide(symbols: list[str], dates: pd.DatetimeIndex, snapshots: pd.DataFrame) -> dict[str, pd.DataFrame]:
