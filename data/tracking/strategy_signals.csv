@@ -12764,7 +12764,7 @@ date,strategy,symbol,signal,close,source
 2026-12-29,breakout_volume,SINDU,EXIT,263.0,live
 2026-12-29,breakout_volume,SPC,EXIT,404.3,live
 2026-12-29,breakout_volume,SPDL,EXIT,331.1,live
-2026-12-29,breakout_volume,SWMF,EXIT,569.0,live
+2026-12-29,breakout_volume,SWMF,EXIT,543.2,live
 2026-12-29,breakout_volume,TVCL,EXIT,227.0,live
 2026-12-29,breakout_volume,USLB,EXIT,655.0,live
 2026-12-29,core_satellite,BFC,PICK,545.0,live
@@ -13040,6 +13040,7 @@ date,strategy,symbol,signal,close,source
 2026-12-29,supertrend_macd,SCB,EXIT,652.0,live
 2026-12-29,supertrend_macd,SGHL,EXIT,450.6,live
 2026-12-29,supertrend_macd,SGIC,EXIT,360.4,live
+2026-12-29,supertrend_macd,SHEL,EXIT,288.86,live
 2026-12-29,supertrend_macd,SHIVM,EXIT,561.0,live
 2026-12-29,supertrend_macd,SHL,EXIT,457.7,live
 2026-12-29,supertrend_macd,SHLB,EXIT,1170.4,live
@@ -13069,8 +13070,8 @@ date,strategy,symbol,signal,close,source
 2026-12-29,supertrend_macd,SPL,EXIT,512.3,live
 2026-12-29,supertrend_macd,SSHL,EXIT,190.9,live
 2026-12-29,supertrend_macd,SWASTIK,EXIT,1331.0,live
-2026-12-29,supertrend_macd,SWBBL,EXIT,667.9,live
-2026-12-29,supertrend_macd,SWMF,EXIT,569.0,live
+2026-12-29,supertrend_macd,SWBBL,EXIT,637.61,live
+2026-12-29,supertrend_macd,SWMF,EXIT,543.2,live
 2026-12-29,supertrend_macd,SYPNL,EXIT,1024.0,live
 2026-12-29,supertrend_macd,TPKHL,EXIT,403.0,live
 2026-12-29,supertrend_macd,TSHL,EXIT,315.0,live
@@ -13083,6 +13084,7 @@ date,strategy,symbol,signal,close,source
 2026-12-29,supertrend_macd,UNLB,EXIT,980.0,live
 2026-12-29,supertrend_macd,UPCL,EXIT,317.2,live
 2026-12-29,supertrend_macd,UPPER,EXIT,185.3,live
+2026-12-29,supertrend_macd,USHEC,EXIT,454.78,live
 2026-12-29,supertrend_macd,USHL,EXIT,466.6,live
 2026-12-29,supertrend_macd,USLB,EXIT,655.0,live
 2026-12-29,supertrend_macd,VLBS,EXIT,567.0,live
@@ -13245,6 +13247,7 @@ date,strategy,symbol,signal,close,source
 2026-12-29,trend_rider,SCB,EXIT,652.0,live
 2026-12-29,trend_rider,SGHL,EXIT,450.6,live
 2026-12-29,trend_rider,SGIC,EXIT,360.4,live
+2026-12-29,trend_rider,SHEL,EXIT,288.86,live
 2026-12-29,trend_rider,SHIVM,EXIT,561.0,live
 2026-12-29,trend_rider,SHL,EXIT,457.7,live
 2026-12-29,trend_rider,SHLB,EXIT,1170.4,live
@@ -13273,8 +13276,8 @@ date,strategy,symbol,signal,close,source
 2026-12-29,trend_rider,SPL,EXIT,512.3,live
 2026-12-29,trend_rider,SSHL,EXIT,190.9,live
 2026-12-29,trend_rider,SWASTIK,EXIT,1331.0,live
-2026-12-29,trend_rider,SWBBL,EXIT,667.9,live
-2026-12-29,trend_rider,SWMF,EXIT,569.0,live
+2026-12-29,trend_rider,SWBBL,EXIT,637.61,live
+2026-12-29,trend_rider,SWMF,EXIT,543.2,live
 2026-12-29,trend_rider,SYPNL,EXIT,1024.0,live
 2026-12-29,trend_rider,TPKHL,EXIT,403.0,live
 2026-12-29,trend_rider,TSHL,EXIT,315.0,live
@@ -13287,6 +13290,7 @@ date,strategy,symbol,signal,close,source
 2026-12-29,trend_rider,UNLB,EXIT,980.0,live
 2026-12-29,trend_rider,UPCL,EXIT,317.2,live
 2026-12-29,trend_rider,UPPER,EXIT,185.3,live
+2026-12-29,trend_rider,USHEC,EXIT,454.78,live
 2026-12-29,trend_rider,USHL,EXIT,466.6,live
 2026-12-29,trend_rider,USLB,EXIT,655.0,live
 2026-12-29,trend_rider,VLBS,EXIT,567.0,live
